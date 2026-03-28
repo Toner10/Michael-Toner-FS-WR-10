@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Toner | WR/FS | Class of 2027</title>
+<meta name="description" content="Michael Toner - WR/FS - William S. Hart High School - Class of 2027 - College Football Recruiting Profile">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<style>
+  :root{--p:#c8102e;--pd:#9b0d23;--a:#f5c518;--dk:#0a0a0a;--sf:#111;--cd:#1a1a1a;--lt:#f0f0f0;--g:#888;--w:#fff}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Barlow',sans-serif;background:var(--dk);color:var(--lt);overflow-x:hidden}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+  @keyframes drift{0%{transform:translate(0,0)}100%{transform:translate(80px,80px)}}
+
+  .nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(200,16,46,.1)}
+  .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;color:var(--w)}
+  .nav-logo b{color:var(--p)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--g);text-decoration:none;transition:color .3s}
+  .nav-links a:hover{color:var(--w)}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;background:linear-gradient(135deg,#0a0a0a 0%,#1a0a0e 40%,#0a0a0a 100%);overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,16,46,.02) 40px,rgba(200,16,46,.02) 80px);animation:drift 20s linear infinite}
+  .hero-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:min(20vw,14rem);color:rgba(200,16,46,.06);letter-spacing:20px;pointer-events:none;z-index:1}
+  .hero-content{position:relative;z-index:2;animation:fadeUp 1s ease-out}
+  .hero-pos{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:1rem;letter-spacing:6px;text-transform:uppercase;color:var(--a);margin-bottom:1rem;animation:fadeIn 1s ease-out .3s both}
+  .hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,14vw,10rem);line-height:.9;letter-spacing:3px;color:var(--w);text-shadow:0 0 80px rgba(200,16,46,.3)}
+  .hero-name span{display:block}
+  .hero-div{width:60px;height:3px;background:var(--p);margin:2rem auto;animation:fadeIn 1s ease-out .5s both}
+  .hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;letter-spacing:4px;text-transform:uppercase;color:var(--g);animation:fadeIn 1s ease-out .6s both}
+  .scroll-i{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:fadeIn 1s ease-out 1.2s both}
+  .scroll-i span{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--g)}
+  .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--p),transparent);animation:pulse 2s ease-in-out infinite}
+
+  .cbar{background:var(--p);padding:1rem 2rem;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:1.5rem}
+  .cbar a,.cbar span{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.85rem;letter-spacing:3px;text-transform:uppercase;color:var(--w);text-decoration:none}
+  .cbar a:hover{color:var(--a)}
+  .cbar .sep{opacity:.3}
+
+  .sec{padding:5rem 2rem}
+  .sec-a{background:var(--sf)}
+  .sec-d{background:var(--dk)}
+  .sec-in{max-width:1000px;margin:0 auto}
+  .sec-l{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:5px;text-transform:uppercase;color:var(--p);margin-bottom:.5rem}
+  .sec-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--w);margin-bottom:3rem;letter-spacing:2px}
+
+  .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem}
+  .sc{background:var(--cd);border:1px solid rgba(200,16,46,.15);padding:2rem 1.5rem;text-align:center;transition:transform .3s,border-color .3s;position:relative;overflow:hidden}
+  .sc:hover{transform:translateY(-4px);border-color:var(--p)}
+  .sc::after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--p),transparent);opacity:0;transition:opacity .3s}
+  .sc:hover::after{opacity:1}
+  .sv{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--w);line-height:1}
+  .sl{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--g);margin-top:.5rem}
+
+  .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem}
+  .pb{padding:2rem;background:var(--sf);border-left:3px solid var(--p)}
+  .pb h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--w);margin-bottom:1.5rem;letter-spacing:2px}
+  .pi{display:flex;justify-content:space-between;align-items:center;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .pi:last-child{border-bottom:none}
+  .pi .pl{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--g)}
+  .pi .pv{font-family:'Barlow',sans-serif;font-weight:600;font-size:1rem;color:var(--w);text-align:right;max-width:60%;word-break:break-word}
+  .pi .pv.hl{color:var(--a);font-size:1.2rem}
+
+  .fp{max-width:800px;margin:0 auto;aspect-ratio:16/9;background:var(--cd);border:2px dashed rgba(200,16,46,.3);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem}
+  .fp p{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;letter-spacing:3px;text-transform:uppercase;color:var(--g)}
+  .vg{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
+  .vc{background:var(--cd);border:1px solid rgba(200,16,46,.15);overflow:hidden}
+  .vc iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+  .vc .vi{padding:1rem;display:flex;justify-content:space-between;align-items:center}
+  .vc .vt{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:1rem;color:var(--w)}
+  .vc .vd{font-family:'Barlow',sans-serif;font-size:.7rem;color:var(--g);margin-top:2px}
+  .vr-btn{background:none;border:1px solid rgba(255,255,255,.1);color:var(--g);padding:.3rem .6rem;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
+
+  .strg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+  .strc{padding:2.5rem 2rem;background:linear-gradient(135deg,var(--cd),var(--sf));border-top:2px solid var(--p);transition:transform .3s}
+  .strc:hover{transform:translateY(-4px)}
+  .stri{font-size:2rem;margin-bottom:1rem}
+  .strc h4{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--w);letter-spacing:2px;margin-bottom:.75rem}
+  .strc p{font-family:'Barlow',sans-serif;font-weight:300;font-size:.9rem;color:var(--g);line-height:1.6}
+
+  .cta-s{padding:6rem 2rem;text-align:center;background:linear-gradient(180deg,var(--sf),var(--dk));position:relative}
+  .cta-s::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:60px;background:linear-gradient(to bottom,var(--p),transparent)}
+  .cta-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,6vw,4rem);color:var(--w);margin-bottom:1rem;letter-spacing:3px}
+  .cta-sub{font-family:'Barlow',sans-serif;font-weight:300;font-size:1rem;color:var(--g);max-width:500px;margin:0 auto 2.5rem;line-height:1.6}
+  .cta-b{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem}
+  .btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:4px;text-transform:uppercase;padding:1rem 2.5rem;text-decoration:none;transition:all .3s;cursor:pointer;display:inline-block}
+  .btn-p{background:var(--p);color:var(--w);border:2px solid var(--p)}
+  .btn-p:hover{background:var(--pd);border-color:var(--pd)}
+  .btn-o{background:transparent;color:var(--w);border:2px solid rgba(255,255,255,.2)}
+  .btn-o:hover{border-color:var(--w)}
+
+  footer{padding:2rem;text-align:center;border-top:1px solid rgba(255,255,255,.05)}
+  footer p{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.2)}
+
+  .at{text-align:center;padding:2rem 0}
+  .at button{background:none;border:none;color:#333;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer}
+  .ap{max-width:600px;margin:0 auto 3rem;padding:0 1.5rem;display:none}
+  .ap.open{display:block}
+  .ab{background:var(--cd);border:1px solid rgba(200,16,46,.2);padding:2rem}
+  .ab-t{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--w);letter-spacing:2px;margin-bottom:1rem}
+  .ab-d{font-family:'Barlow',sans-serif;font-size:.8rem;color:var(--g);margin-bottom:1rem}
+  .ai{width:100%;padding:.7rem 1rem;background:#111;border:1px solid rgba(255,255,255,.1);color:#fff;font-family:'Barlow',sans-serif;font-size:.9rem;outline:none;margin-bottom:.75rem;border-radius:0}
+  .ai:focus{border-color:var(--p)}
+  textarea.ai{resize:vertical;min-height:80px}
+  .al{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--g);display:block;margin-bottom:.3rem}
+  .abtn{width:100%;padding:.75rem;background:var(--p);border:none;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:4px;text-transform:uppercase;cursor:pointer;margin-top:.5rem}
+  .abtn:hover{background:var(--pd)}
+  .tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+  .tab{background:transparent;border:1px solid rgba(255,255,255,.1);color:var(--g);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;padding:.5rem 1rem;cursor:pointer}
+  .tab.on{background:var(--p);border-color:var(--p);color:#fff}
+  .a2{display:grid;grid-template-columns:1fr 1fr;gap:0 .75rem}
+  .aerr{color:var(--p);font-size:.75rem;margin-bottom:.5rem}
+  .aok{color:#4caf50;font-size:.75rem}
+  .ahead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:.5rem}
+  .ast{font-family:'Barlow',sans-serif;font-size:.7rem;color:#4caf50}
+  .asep{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,.05)}
+  .acl{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .aclt{color:#fff;font-size:.9rem;font-weight:500}
+  .acld{color:#555;font-size:.7rem;margin-top:2px}
+  .aclx{background:none;border:1px solid rgba(255,255,255,.1);color:var(--p);padding:.25rem .6rem;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase}
+  .nofire{background:rgba(200,16,46,.1);border:1px solid var(--p);padding:1.5rem;margin-bottom:1.5rem;font-family:'Barlow',sans-serif;font-size:.8rem;color:var(--lt);line-height:1.6;border-radius:4px}
+  .nofire b{color:var(--p)}
+
+  @media(max-width:600px){.nav-links{display:none}.sg{grid-template-columns:repeat(2,1fr)}.cbar .sep{display:none}.a2{grid-template-columns:1fr}.vg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">MT<b>.</b></div>
+  <ul class="nav-links">
+    <li><a href="#stats">Stats</a></li>
+    <li><a href="#profile">Profile</a></li>
+    <li><a href="#film">Film</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">MT</div>
+  <div class="hero-content">
+    <div class="hero-pos" id="h-pos">Wide Receiver &bull; Free Safety</div>
+    <h1 class="hero-name" id="h-name"><span>Michael</span><span>Toner</span></h1>
+    <div class="hero-div"></div>
+    <p class="hero-sub" id="h-sub">William S. Hart High School &nbsp;&bull;&nbsp; Santa Clarita, CA &nbsp;&bull;&nbsp; Class of 2027</p>
+  </div>
+  <div class="scroll-i"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<div class="cbar">
+  <a href="mailto:michael.toner@email.com" id="cb-em">michael.toner@email.com</a>
+  <span class="sep">|</span>
+  <span id="cb-nc">NCAA ID: &#8212;</span>
+  <span class="sep">|</span>
+  <a href="#" id="cb-tw" target="_blank">@MichaelToner</a>
+</div>
+
+<section class="sec sec-a" id="stats">
+  <div class="sec-in"><div class="sec-l">By The Numbers</div><div class="sec-t">Player Stats</div><div class="sg" id="sg"></div></div>
+</section>
+
+<section class="sec sec-d" id="profile">
+  <div class="sec-in"><div class="sec-l">Know The Player</div><div class="sec-t">Player Profile</div><div class="pg" id="pg"></div></div>
+</section>
+
+<section class="sec sec-a" id="film" style="text-align:center">
+  <div class="sec-in"><div class="sec-l">See The Work</div><div class="sec-t">Game Film &amp; Highlights</div></div>
+  <div id="fa"></div>
+</section>
+
+<section class="sec sec-d">
+  <div class="sec-in"><div class="sec-l">Two-Way Threat</div><div class="sec-t">What I Bring</div><div class="strg" id="strg"></div></div>
+</section>
+
+<section class="cta-s" id="contact">
+  <div class="cta-t">Let's Connect</div>
+  <p class="cta-sub">I'm looking for the right program to develop as a player and earn my degree. Coaches &#8212; I'd love to hear from you.</p>
+  <div class="cta-b">
+    <a href="mailto:michael.toner@email.com" class="btn btn-p" id="cta-em">Email Me</a>
+    <a href="#film" class="btn btn-o">View Film</a>
+  </div>
+</section>
+
+<div class="at"><button onclick="togAdm()" id="togBtn">&#9881;</button></div>
+
+<div class="ap" id="ap">
+  <div class="ab">
+    <div id="alogin">
+      <div class="ab-t">Admin Login</div>
+      <p class="ab-d">Enter your password to edit your profile.</p>
+      <input type="password" class="ai" id="pwi" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()">
+      <div class="aerr" id="pwe" style="display:none">Wrong password.</div>
+      <button class="abtn" onclick="doLogin()">Login</button>
+    </div>
+    <div id="aed" style="display:none">
+      <div class="ahead">
+        <div class="ab-t">Edit Profile</div>
+        <div><span class="aok" id="smsg" style="display:none">&#10003; Saved!</span> <span class="ast">&#9679; Logged In</span></div>
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div id="ac"></div>
+    </div>
+  </div>
+</div>
+
+<footer><p id="ft">Michael Toner &bull; Class of 2027 &bull; WR / FS &bull; William S. Hart High School</p></footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   FIREBASE CONFIG — REPLACE THESE VALUES WITH YOUR OWN
+   
+   SETUP STEPS:
+   1. Go to https://console.firebase.google.com
+   2. Click "Create a project" (free, no credit card needed)
+   3. Name it anything, disable Analytics, click Create
+   4. Click Build > Realtime Database > Create Database
+   5. Pick any location > Start in TEST MODE > Enable
+   6. Go to the Rules tab and change to:
+      { "rules": { ".read": true, ".write": true } }
+      Click Publish
+   7. Click gear icon > Project Settings > scroll down
+   8. Click the web icon </> to add a web app
+   9. Name it anything > Register > copy the config values
+   10. Paste them below replacing the PASTE_YOUR... text
+   11. Re-upload this file to GitHub
+   ═══════════════════════════════════════════════════════════ */
+var firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY_HERE",
+  authDomain: "PASTE_YOUR_AUTH_DOMAIN_HERE",
+  databaseURL: "PASTE_YOUR_DATABASE_URL_HERE",
+  projectId: "PASTE_YOUR_PROJECT_ID_HERE",
+  storageBucket: "PASTE_YOUR_STORAGE_BUCKET_HERE",
+  messagingSenderId: "PASTE_YOUR_SENDER_ID_HERE",
+  appId: "PASTE_YOUR_APP_ID_HERE"
+};
+
+var fbOK = false, db = null;
+try {
+  if (firebaseConfig.apiKey !== "PASTE_YOUR_API_KEY_HERE") {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+    fbOK = true;
+  }
+} catch(e) { console.log("Firebase init error", e); }
+
+/* ═══ PASSWORD ═══ */
+var PASS = "GoHart2027";
+
+/* ═══ DEFAULTS ═══ */
+var D = {
+  name:"Michael Toner",positions:"Wide Receiver \u2022 Free Safety",
+  posPri:"WR",posSec:"FS",school:"William S. Hart High School",
+  loc:"Santa Clarita, CA",yr:"2027",gpa:"3.5",
+  ht:"\u2014",wt:"\u2014",forty:"\u2014",vert:"\u2014",shut:"\u2014",bj:"\u2014",
+  sat:"\u2014",major:"\u2014",elig:"\u2014",ncaa:"\u2014",
+  email:"michael.toner@email.com",phone:"\u2014",
+  tw:"@MichaelToner",ig:"@MichaelToner",hudl:"",
+  s1t:"Versatility",s1d:"Two-way player with the ability to impact the game on both sides of the ball. Equally dangerous as a route runner and a ball hawk in the secondary.",
+  s2t:"Student Athlete",s2d:"3.5 GPA \u2014 committed to excellence in the classroom and on the field. Academic eligibility is never a question.",
+  s3t:"Compete & Lead",s3d:"High football IQ with the competitive fire to make plays in big moments. Trusted by teammates and coaches to deliver when it counts."
+};
+var clips = [], auth = false, ctab = "stats";
+
+function esc(s){var d=document.createElement("div");d.textContent=s||"";return d.innerHTML}
+
+/* ═══ LOAD ═══ */
+function load() {
+  if (fbOK) {
+    db.ref("profile").on("value", function(s) {
+      if (s.val()) { var v=s.val(); for(var k in v) D[k]=v[k]; }
+      render();
+    });
+    db.ref("clips").on("value", function(s) {
+      clips = s.val() ? Object.values(s.val()) : [];
+      renderFilm();
+    });
+  } else { render(); renderFilm(); }
+}
+
+function saveProf() {
+  if (fbOK) db.ref("profile").set(D).then(flash);
+  else { flash(); render(); }
+}
+
+function saveClip(c) {
+  if (fbOK) db.ref("clips/"+c.id).set(c);
+  else { clips.push(c); renderFilm(); }
+}
+
+function delClip(id) {
+  if (fbOK) db.ref("clips/"+id).remove();
+  else { clips=clips.filter(function(c){return c.id!==id}); renderFilm(); }
+}
+
+function flash() {
+  var e=document.getElementById("smsg");
+  e.style.display="inline";
+  setTimeout(function(){e.style.display="none"},2000);
+}
+
+/* ═══ RENDER ═══ */
+function render() {
+  document.getElementById("h-pos").innerHTML = esc(D.positions);
+  document.getElementById("h-name").innerHTML = D.name.split(" ").map(function(w){return "<span>"+esc(w)+"</span>"}).join("");
+  document.getElementById("h-sub").innerHTML = esc(D.school)+" &nbsp;&bull;&nbsp; "+esc(D.loc)+" &nbsp;&bull;&nbsp; Class of "+esc(D.yr);
+  document.getElementById("cb-em").textContent = D.email;
+  document.getElementById("cb-em").href = "mailto:"+D.email;
+  document.getElementById("cb-nc").textContent = D.ncaa!=="\u2014"?"NCAA ID: "+D.ncaa:"NCAA ID: \u2014";
+  document.getElementById("cb-tw").textContent = D.tw;
+  document.getElementById("cta-em").href = "mailto:"+D.email;
+
+  var st=[{v:D.posPri,l:"Primary Position"},{v:D.posSec,l:"Secondary Position"},{v:D.gpa,l:"GPA"},{v:D.yr,l:"Class"},{v:D.ht,l:"Height"},{v:D.wt,l:"Weight"},{v:D.forty,l:"40-Yard Dash"},{v:D.vert,l:"Vertical"},{v:D.shut,l:"Shuttle"},{v:D.bj,l:"Broad Jump"}];
+  document.getElementById("sg").innerHTML = st.map(function(s){return '<div class="sc"><div class="sv">'+esc(s.v)+'</div><div class="sl">'+s.l+'</div></div>'}).join("");
+
+  var bl=[
+    {t:"Personal Info",i:[{l:"Full Name",v:D.name},{l:"High School",v:D.school},{l:"Location",v:D.loc},{l:"Graduation",v:D.yr},{l:"GPA",v:D.gpa,h:1}]},
+    {t:"Academics & Eligibility",i:[{l:"GPA",v:D.gpa,h:1},{l:"SAT / ACT",v:D.sat},{l:"Intended Major",v:D.major},{l:"NCAA Eligibility",v:D.elig},{l:"NCAA ID",v:D.ncaa}]},
+    {t:"Contact",i:[{l:"Email",v:D.email},{l:"Phone",v:D.phone},{l:"Twitter / X",v:D.tw},{l:"Instagram",v:D.ig},{l:"Hudl",v:D.hudl||"\u2014"}]}
+  ];
+  document.getElementById("pg").innerHTML = bl.map(function(b){return '<div class="pb"><h3>'+b.t+'</h3>'+b.i.map(function(x){return '<div class="pi"><span class="pl">'+x.l+'</span><span class="pv'+(x.h?' hl':'')+'">'+esc(x.v)+'</span></div>'}).join("")+'</div>'}).join("");
+
+  var sr=[{ic:"\u26A1",t:D.s1t,d:D.s1d},{ic:"\uD83C\uDFC6",t:D.s2t,d:D.s2d},{ic:"\uD83D\uDCA5",t:D.s3t,d:D.s3d}];
+  document.getElementById("strg").innerHTML = sr.map(function(s){return '<div class="strc"><div class="stri">'+s.ic+'</div><h4>'+esc(s.t)+'</h4><p>'+esc(s.d)+'</p></div>'}).join("");
+
+  document.getElementById("ft").innerHTML = esc(D.name)+" &bull; Class of "+esc(D.yr)+" &bull; "+esc(D.posPri)+" / "+esc(D.posSec)+" &bull; "+esc(D.school);
+}
+
+function renderFilm() {
+  var a = document.getElementById("fa");
+  if (!clips.length) {
+    a.innerHTML = '<div class="fp"><svg width="60" height="60" viewBox="0 0 64 64" fill="none" stroke="#c8102e" stroke-width="1.5"><circle cx="32" cy="32" r="28"/><polygon points="26,20 26,44 46,32" fill="#c8102e" stroke="none"/></svg><p>Highlight Reel Coming Soon</p></div>';
+    return;
+  }
+  a.innerHTML = '<div class="vg">'+clips.map(function(h){
+    var em=getEmbed(h.url), iv=isVid(h.url);
+    return '<div class="vc">'+(iv?'<iframe src="'+em+'" allowfullscreen title="'+esc(h.title)+'"></iframe>':'<a href="'+esc(h.url)+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#111;color:#c8102e;text-decoration:none;font-family:Barlow Condensed,sans-serif;letter-spacing:2px;font-size:.85rem">&#9654; Open Highlight</a>')+'<div class="vi"><div><div class="vt">'+esc(h.title)+'</div><div class="vd">'+esc(h.date)+'</div></div>'+(auth?'<button class="vr-btn" onclick="delClip(\''+h.id+'\')">Remove</button>':'')+'</div></div>';
+  }).join("")+'</div>';
+}
+
+function getEmbed(u){var m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);if(m)return"https://www.youtube.com/embed/"+m[1];var h=u.match(/hudl\.com\/video\/([a-zA-Z0-9]+)/);if(h)return"https://www.hudl.com/embed/video/"+h[1];return u}
+function isVid(u){return u.indexOf("youtube")>-1||u.indexOf("youtu.be")>-1||u.indexOf("hudl.com")>-1}
+
+/* ═══ ADMIN ═══ */
+function togAdm(){var p=document.getElementById("ap");p.classList.toggle("open");document.getElementById("togBtn").textContent=p.classList.contains("open")?"Close Admin":"\u2699"}
+
+function doLogin(){
+  if(document.getElementById("pwi").value===PASS){
+    auth=true;
+    document.getElementById("alogin").style.display="none";
+    document.getElementById("aed").style.display="block";
+    mkTabs();rTab();renderFilm();
+  } else document.getElementById("pwe").style.display="block";
+}
+
+var TABS=[{k:"stats",l:"Stats"},{k:"personal",l:"Personal"},{k:"academics",l:"Academics"},{k:"contact",l:"Contact"},{k:"strengths",l:"Strengths"},{k:"highlights",l:"Highlights"}];
+
+function mkTabs(){document.getElementById("tabs").innerHTML=TABS.map(function(t){return '<button class="tab'+(t.k===ctab?' on':'')+'" onclick="sw(\''+t.k+'\')">'+t.l+'</button>'}).join("")}
+function sw(k){ctab=k;mkTabs();rTab()}
+
+function fi(label,key,ph){return '<div><label class="al">'+label+'</label><input class="ai" value="'+esc(D[key])+'" oninput="D[\''+key+'\']=this.value" placeholder="'+(ph||'')+'"></div>'}
+function fa(label,key){return '<div><label class="al">'+label+'</label><textarea class="ai" oninput="D[\''+key+'\']=this.value">'+esc(D[key])+'</textarea></div>'}
+
+function rTab(){
+  var c=document.getElementById("ac"),h="";
+  if(!fbOK) h+='<div class="nofire"><b>Firebase not connected yet.</b> Follow the setup instructions in this file to connect Firebase. Until then, changes won\'t save permanently.</div>';
+
+  if(ctab==="stats"){
+    h+='<div class="a2">'+fi("Height","ht","6'1\"")+fi("Weight","wt","185 lbs")+'</div>';
+    h+='<div class="a2">'+fi("40-Yard Dash","forty","4.52")+fi("Vertical","vert","34\"")+'</div>';
+    h+='<div class="a2">'+fi("Shuttle","shut","4.15")+fi("Broad Jump","bj","9'8\"")+'</div>';
+    h+='<div class="a2">'+fi("Primary Position","posPri","WR")+fi("Secondary Position","posSec","FS")+'</div>';
+    h+=fi("Positions Display","positions","Wide Receiver \u2022 Free Safety");
+    h+='<button class="abtn" onclick="saveProf();render()">Save Stats</button>';
+  } else if(ctab==="personal"){
+    h+=fi("Full Name","name")+fi("High School","school")+fi("Location","loc");
+    h+='<div class="a2">'+fi("Class Year","yr")+fi("GPA","gpa")+'</div>';
+    h+='<button class="abtn" onclick="saveProf();render()">Save Personal Info</button>';
+  } else if(ctab==="academics"){
+    h+=fi("SAT / ACT","sat","1200 SAT")+fi("Intended Major","major","Business")+fi("NCAA Eligibility","elig","Eligible")+fi("NCAA ID","ncaa","2401234567");
+    h+='<button class="abtn" onclick="saveProf();render()">Save Academics</button>';
+  } else if(ctab==="contact"){
+    h+=fi("Email","email","your@email.com")+fi("Phone","phone","(661) 555-1234")+fi("Twitter / X","tw","@handle")+fi("Instagram","ig","@handle")+fi("Hudl Link","hudl","https://www.hudl.com/...");
+    h+='<button class="abtn" onclick="saveProf();render()">Save Contact Info</button>';
+  } else if(ctab==="strengths"){
+    for(var n=1;n<=3;n++) h+='<div class="asep">'+fi("Strength "+n+" Title","s"+n+"t")+fa("Strength "+n+" Description","s"+n+"d")+'</div>';
+    h+='<button class="abtn" onclick="saveProf();render()">Save Strengths</button>';
+  } else if(ctab==="highlights"){
+    h+='<label class="al">Title</label><input class="ai" id="nct" placeholder="Junior Season Highlights">';
+    h+='<label class="al">YouTube or Hudl Link</label><input class="ai" id="ncu" placeholder="https://www.youtube.com/watch?v=..." onkeydown="if(event.key===\'Enter\')addC()">';
+    h+='<button class="abtn" onclick="addC()" style="margin-bottom:1.5rem;margin-top:0">Add Highlight</button>';
+    if(clips.length){
+      h+='<label class="al" style="margin-bottom:.75rem">Current Highlights</label>';
+      h+=clips.map(function(x){return '<div class="acl"><div><div class="aclt">'+esc(x.title)+'</div><div class="acld">'+esc(x.date)+'</div></div><button class="aclx" onclick="delClip(\''+x.id+'\');setTimeout(rTab,500)">Delete</button></div>'}).join("");
+    }
+  }
+  c.innerHTML=h;
+}
+
+function addC(){
+  var u=document.getElementById("ncu").value.trim();
+  if(!u)return;
+  var t=document.getElementById("nct").value.trim()||"Highlight #"+(clips.length+1);
+  var c={id:"c"+Date.now(),url:u,title:t,date:new Date().toLocaleDateString()};
+  saveClip(c);
+  document.getElementById("ncu").value="";
+  document.getElementById("nct").value="";
+  setTimeout(rTab,500);
+}
+
+load();
+</script>
+</body>
+</html>
