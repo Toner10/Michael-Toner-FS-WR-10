@@ -9,179 +9,376 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 <style>
-  :root{--p:#c8102e;--pd:#9b0d23;--a:#f5c518;--dk:#0a0a0a;--sf:#111;--cd:#1a1a1a;--lt:#f0f0f0;--g:#888;--w:#fff}
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Barlow',sans-serif;background:var(--dk);color:var(--lt);overflow-x:hidden}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
-  @keyframes drift{0%{transform:translate(0,0)}100%{transform:translate(80px,80px)}}
+:root{--p:#c8102e;--pd:#9b0d23;--a:#f5c518;--dk:#0a0a0a;--sf:#111;--cd:#1a1a1a;--lt:#f0f0f0;--g:#888;--w:#fff}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--dk);color:var(--lt);overflow-x:hidden}
 
-  .nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(200,16,46,.1)}
-  .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;color:var(--w)}
-  .nav-logo b{color:var(--p)}
-  .nav-links{display:flex;gap:2rem;list-style:none}
-  .nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--g);text-decoration:none;transition:color .3s}
-  .nav-links a:hover{color:var(--w)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes drift{0%{transform:translate(0,0)}100%{transform:translate(80px,80px)}}
 
-  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;background:linear-gradient(135deg,#0a0a0a 0%,#1a0a0e 40%,#0a0a0a 100%);overflow:hidden}
-  .hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,16,46,.02) 40px,rgba(200,16,46,.02) 80px);animation:drift 20s linear infinite}
-  .hero-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:min(20vw,14rem);color:rgba(200,16,46,.06);letter-spacing:20px;pointer-events:none;z-index:1}
-  .hero-content{position:relative;z-index:2;animation:fadeUp 1s ease-out}
-  .hero-pos{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:1rem;letter-spacing:6px;text-transform:uppercase;color:var(--a);margin-bottom:1rem;animation:fadeIn 1s ease-out .3s both}
-  .hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,14vw,10rem);line-height:.9;letter-spacing:3px;color:var(--w);text-shadow:0 0 80px rgba(200,16,46,.3)}
-  .hero-name span{display:block}
-  .hero-div{width:60px;height:3px;background:var(--p);margin:2rem auto;animation:fadeIn 1s ease-out .5s both}
-  .hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;letter-spacing:4px;text-transform:uppercase;color:var(--g);animation:fadeIn 1s ease-out .6s both}
-  .scroll-i{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:fadeIn 1s ease-out 1.2s both}
-  .scroll-i span{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--g)}
-  .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--p),transparent);animation:pulse 2s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
 
-  .cbar{background:var(--p);padding:1rem 2rem;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:1.5rem}
-  .cbar a,.cbar span{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.85rem;letter-spacing:3px;text-transform:uppercase;color:var(--w);text-decoration:none}
-  .cbar a:hover{color:var(--a)}
-  .cbar .sep{opacity:.3}
+/* NAV */
+.nav{position:fixed;top:0;left:0;width:100%;z-index:200;padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,16,46,.12);transition:padding .3s}
+.nav.scrolled{padding:.8rem 2rem}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:4px;color:var(--w);text-decoration:none}
+.nav-logo b{color:var(--p)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--g);text-decoration:none;transition:color .3s}
+.nav-links a:hover{color:var(--w)}
+.nav-links .ncta{background:var(--p);color:var(--w)!important;padding:.4rem 1.1rem}
+.nav-links .ncta:hover{background:var(--pd)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--w);display:block;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0;transform:translateX(-8px)}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 
-  .sec{padding:5rem 2rem}
-  .sec-a{background:var(--sf)}
-  .sec-d{background:var(--dk)}
-  .sec-in{max-width:1000px;margin:0 auto}
-  .sec-l{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:5px;text-transform:uppercase;color:var(--p);margin-bottom:.5rem}
-  .sec-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--w);margin-bottom:3rem;letter-spacing:2px}
+/* MOBILE MENU */
+.mob{position:fixed;inset:0;background:rgba(5,5,5,.98);z-index:190;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2.5rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.mob.open{opacity:1;pointer-events:all}
+.mob a{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:6px;color:var(--g);text-decoration:none;transition:color .3s}
+.mob a:hover{color:var(--w)}
+.mob-line{width:40px;height:1px;background:rgba(200,16,46,.3)}
 
-  .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem}
-  .sc{background:var(--cd);border:1px solid rgba(200,16,46,.15);padding:2rem 1.5rem;text-align:center;transition:transform .3s,border-color .3s;position:relative;overflow:hidden}
-  .sc:hover{transform:translateY(-4px);border-color:var(--p)}
-  .sc::after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--p),transparent);opacity:0;transition:opacity .3s}
-  .sc:hover::after{opacity:1}
-  .sv{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--w);line-height:1}
-  .sl{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--g);margin-top:.5rem}
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;background:linear-gradient(135deg,#0a0a0a 0%,#1c0608 45%,#0a0a0a 100%);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-50%;width:200%;height:200%;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,16,46,.022) 40px,rgba(200,16,46,.022) 80px);animation:drift 25s linear infinite}
+.hero-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:min(22vw,16rem);color:rgba(200,16,46,.045);letter-spacing:20px;pointer-events:none;z-index:1;white-space:nowrap;user-select:none}
+.hero-content{position:relative;z-index:2;animation:fadeUp .9s ease-out}
+.hero-badge{display:inline-flex;align-items:center;gap:.75rem;background:rgba(200,16,46,.1);border:1px solid rgba(200,16,46,.28);padding:.45rem 1.4rem;margin-bottom:1.5rem;animation:fadeIn 1s ease-out .25s both}
+.hero-badge span{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--a)}
+.hero-badge .dot{width:6px;height:6px;background:var(--p);border-radius:50%;animation:pulse 2s ease-in-out infinite;flex-shrink:0}
+.hero-pos{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:1rem;letter-spacing:6px;text-transform:uppercase;color:var(--a);margin-bottom:1rem;animation:fadeIn 1s ease-out .3s both}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,15vw,11rem);line-height:.88;letter-spacing:3px;color:var(--w);text-shadow:0 0 100px rgba(200,16,46,.22)}
+.hero-name span{display:block}
+.hero-div{width:60px;height:3px;background:linear-gradient(90deg,transparent,var(--p),transparent);margin:2rem auto;animation:fadeIn 1s ease-out .5s both}
+.hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;letter-spacing:4px;text-transform:uppercase;color:var(--g);animation:fadeIn 1s ease-out .6s both;margin-bottom:2.5rem}
+.hero-qs{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;animation:fadeIn 1s ease-out .85s both}
+.hq{text-align:center}.hq-v{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--w);line-height:1}
+.hq-l{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--p);margin-top:.25rem}
+.hq-sep{width:1px;background:rgba(255,255,255,.08);align-self:stretch}
+.scroll-i{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:fadeIn 1.5s ease-out 1.4s both}
+.scroll-i span{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--g)}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--p),transparent);animation:pulse 2.5s ease-in-out infinite}
 
-  .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem}
-  .pb{padding:2rem;background:var(--sf);border-left:3px solid var(--p)}
-  .pb h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--w);margin-bottom:1.5rem;letter-spacing:2px}
-  .pi{display:flex;justify-content:space-between;align-items:center;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
-  .pi:last-child{border-bottom:none}
-  .pi .pl{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--g)}
-  .pi .pv{font-family:'Barlow',sans-serif;font-weight:600;font-size:1rem;color:var(--w);text-align:right;max-width:60%;word-break:break-word}
-  .pi .pv.hl{color:var(--a);font-size:1.2rem}
+/* CONTACT BAR */
+.cbar{background:var(--p);padding:.9rem 2rem;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.cbar a,.cbar span{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--w);text-decoration:none}
+.cbar a:hover{color:var(--a)}.cbar .sep{opacity:.4}
 
-  .fp{max-width:800px;margin:0 auto;aspect-ratio:16/9;background:var(--cd);border:2px dashed rgba(200,16,46,.3);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem}
-  .fp p{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;letter-spacing:3px;text-transform:uppercase;color:var(--g)}
-  .vg{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
-  .vc{background:var(--cd);border:1px solid rgba(200,16,46,.15);overflow:hidden}
-  .vc iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
-  .vc .vi{padding:1rem;display:flex;justify-content:space-between;align-items:center}
-  .vc .vt{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:1rem;color:var(--w)}
-  .vc .vd{font-family:'Barlow',sans-serif;font-size:.7rem;color:var(--g);margin-top:2px}
-  .vr-btn{background:none;border:1px solid rgba(255,255,255,.1);color:var(--g);padding:.3rem .6rem;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
+/* SECTIONS */
+.sec{padding:6rem 2rem}.sec-a{background:var(--sf)}.sec-d{background:var(--dk)}
+.sec-in{max-width:1100px;margin:0 auto}
+.sec-l{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:6px;text-transform:uppercase;color:var(--p);margin-bottom:.4rem}
+.sec-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);color:var(--w);margin-bottom:3rem;letter-spacing:2px}
+.sec-t span{color:var(--p)}
 
-  .strg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
-  .strc{padding:2.5rem 2rem;background:linear-gradient(135deg,var(--cd),var(--sf));border-top:2px solid var(--p);transition:transform .3s}
-  .strc:hover{transform:translateY(-4px)}
-  .stri{font-size:2rem;margin-bottom:1rem}
-  .strc h4{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--w);letter-spacing:2px;margin-bottom:.75rem}
-  .strc p{font-family:'Barlow',sans-serif;font-weight:300;font-size:.9rem;color:var(--g);line-height:1.6}
+/* STAT CARDS */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:1.5rem}
+.sc{background:var(--cd);border:1px solid rgba(200,16,46,.1);padding:2rem 1.5rem;text-align:center;transition:transform .3s,border-color .3s,background .3s;position:relative;overflow:hidden;cursor:default}
+.sc:hover{transform:translateY(-5px);border-color:rgba(200,16,46,.45);background:#1f1111}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--p),transparent);opacity:0;transition:opacity .3s}
+.sc:hover::before{opacity:1}
+.sv{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--w);line-height:1}
+.sv.gold{color:var(--a)}
+.sl{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--g);margin-top:.5rem}
 
-  .cta-s{padding:6rem 2rem;text-align:center;background:linear-gradient(180deg,var(--sf),var(--dk));position:relative}
-  .cta-s::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:60px;background:linear-gradient(to bottom,var(--p),transparent)}
-  .cta-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,6vw,4rem);color:var(--w);margin-bottom:1rem;letter-spacing:3px}
-  .cta-sub{font-family:'Barlow',sans-serif;font-weight:300;font-size:1rem;color:var(--g);max-width:500px;margin:0 auto 2.5rem;line-height:1.6}
-  .cta-b{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem}
-  .btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:4px;text-transform:uppercase;padding:1rem 2.5rem;text-decoration:none;transition:all .3s;cursor:pointer;display:inline-block}
-  .btn-p{background:var(--p);color:var(--w);border:2px solid var(--p)}
-  .btn-p:hover{background:var(--pd);border-color:var(--pd)}
-  .btn-o{background:transparent;color:var(--w);border:2px solid rgba(255,255,255,.2)}
-  .btn-o:hover{border-color:var(--w)}
+/* BIO */
+.bio-grid{display:grid;grid-template-columns:1fr 380px;gap:4rem;align-items:start}
+.bio-text p{font-family:'Barlow',sans-serif;font-weight:300;font-size:1.02rem;color:var(--g);line-height:1.85;margin-bottom:1.2rem}
+.bio-text p strong{color:var(--w);font-weight:600}
+.bio-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.5rem}
+.bio-tag{background:rgba(200,16,46,.08);border:1px solid rgba(200,16,46,.2);font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--p);padding:.3rem .8rem}
+.bio-photo{position:relative;aspect-ratio:3/4;background:var(--cd);border:1px solid rgba(200,16,46,.15);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bio-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.bio-photo::after{content:'';position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(to top,rgba(10,10,10,.85),transparent);pointer-events:none}
+.bio-ph{text-align:center;padding:2rem}
+.bio-ph-num{font-family:'Bebas Neue',sans-serif;font-size:7rem;color:rgba(200,16,46,.18);line-height:1}
+.bio-ph p{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-top:.5rem}
 
-  footer{padding:2rem;text-align:center;border-top:1px solid rgba(255,255,255,.05)}
-  footer p{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.2)}
+/* PROFILE BLOCKS */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.pb{padding:2rem;background:var(--cd);border-top:3px solid var(--p)}
+.pb h3{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--w);margin-bottom:1.5rem;letter-spacing:2px}
+.pi{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.pi:last-child{border-bottom:none}
+.pi .pl{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--g);flex-shrink:0;margin-right:1rem}
+.pi .pv{font-family:'Barlow',sans-serif;font-weight:600;font-size:.95rem;color:var(--w);text-align:right;max-width:65%;word-break:break-word}
+.pi .pv.hl{color:var(--a);font-size:1.15rem}
 
-  .at{text-align:center;padding:2rem 0}
-  .at button{background:none;border:none;color:#333;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer}
-  .ap{max-width:600px;margin:0 auto 3rem;padding:0 1.5rem;display:none}
-  .ap.open{display:block}
-  .ab{background:var(--cd);border:1px solid rgba(200,16,46,.2);padding:2rem}
-  .ab-t{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--w);letter-spacing:2px;margin-bottom:1rem}
-  .ab-d{font-family:'Barlow',sans-serif;font-size:.8rem;color:var(--g);margin-bottom:1rem}
-  .ai{width:100%;padding:.7rem 1rem;background:#111;border:1px solid rgba(255,255,255,.1);color:#fff;font-family:'Barlow',sans-serif;font-size:.9rem;outline:none;margin-bottom:.75rem;border-radius:0}
-  .ai:focus{border-color:var(--p)}
-  textarea.ai{resize:vertical;min-height:80px}
-  .al{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--g);display:block;margin-bottom:.3rem}
-  .abtn{width:100%;padding:.75rem;background:var(--p);border:none;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:4px;text-transform:uppercase;cursor:pointer;margin-top:.5rem}
-  .abtn:hover{background:var(--pd)}
-  .tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
-  .tab{background:transparent;border:1px solid rgba(255,255,255,.1);color:var(--g);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;padding:.5rem 1rem;cursor:pointer}
-  .tab.on{background:var(--p);border-color:var(--p);color:#fff}
-  .a2{display:grid;grid-template-columns:1fr 1fr;gap:0 .75rem}
-  .aerr{color:var(--p);font-size:.75rem;margin-bottom:.5rem}
-  .aok{color:#4caf50;font-size:.75rem}
-  .ahead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:.5rem}
-  .ast{font-family:'Barlow',sans-serif;font-size:.7rem;color:#4caf50}
-  .asep{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,.05)}
-  .acl{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
-  .aclt{color:#fff;font-size:.9rem;font-weight:500}
-  .acld{color:#555;font-size:.7rem;margin-top:2px}
-  .aclx{background:none;border:1px solid rgba(255,255,255,.1);color:var(--p);padding:.25rem .6rem;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase}
-  .nofire{background:rgba(200,16,46,.1);border:1px solid var(--p);padding:1.5rem;margin-bottom:1.5rem;font-family:'Barlow',sans-serif;font-size:.8rem;color:var(--lt);line-height:1.6;border-radius:4px}
-  .nofire b{color:var(--p)}
+/* SEASON STATS */
+.stabs{display:flex;border-bottom:1px solid rgba(200,16,46,.18);margin-bottom:2rem}
+.stab{background:transparent;border:none;border-bottom:2px solid transparent;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--g);padding:.7rem 1.5rem;cursor:pointer;margin-bottom:-1px;transition:all .3s}
+.stab.on{color:var(--w);border-bottom-color:var(--p)}
+.stab:hover{color:var(--lt)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.stbl{width:100%;border-collapse:collapse;font-family:'Barlow Condensed',sans-serif}
+.stbl thead th{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--p);padding:.75rem 1rem;text-align:left;border-bottom:1px solid rgba(200,16,46,.18);white-space:nowrap;background:rgba(200,16,46,.04)}
+.stbl tbody td{padding:.85rem 1rem;font-size:.95rem;color:var(--lt);border-bottom:1px solid rgba(255,255,255,.04);white-space:nowrap}
+.stbl tbody tr:hover td{background:rgba(200,16,46,.03)}
+.stbl tbody tr.tot td{background:rgba(200,16,46,.07);color:var(--w);font-weight:700;border-top:1px solid rgba(200,16,46,.2)}
+.stbl td.hi{color:var(--a);font-weight:700;font-size:1.05rem}
+.no-data{text-align:center;padding:3rem 1rem;font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.15)}
 
-  @media(max-width:600px){.nav-links{display:none}.sg{grid-template-columns:repeat(2,1fr)}.cbar .sep{display:none}.a2{grid-template-columns:1fr}.vg{grid-template-columns:1fr}}
+/* FILM */
+.film-top{max-width:900px;margin:0 auto 2.5rem}
+.film-top iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+.film-top-bar{padding:1.1rem 1.5rem;background:var(--cd);border-left:3px solid var(--p);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.film-top-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:2px;color:var(--w)}
+.film-top-right{display:flex;align-items:center;gap:1rem}
+.film-top-date{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--g)}
+.film-featured-badge{background:var(--p);font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--w);padding:.25rem .75rem;flex-shrink:0}
+.fp{max-width:900px;margin:0 auto;aspect-ratio:16/9;background:var(--cd);border:2px dashed rgba(200,16,46,.22);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.5rem}
+.fp p{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--g)}
+.vg{max-width:900px;margin:2rem auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.vc{background:var(--cd);border:1px solid rgba(200,16,46,.1);overflow:hidden;transition:border-color .3s}
+.vc:hover{border-color:rgba(200,16,46,.28)}
+.vc iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+.vc .vi{padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center}
+.vc .vt{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;color:var(--w)}
+.vc .vd{font-family:'Barlow',sans-serif;font-size:.68rem;color:var(--g);margin-top:2px}
+.vr-btn{background:none;border:1px solid rgba(255,255,255,.08);color:var(--g);padding:.3rem .6rem;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;transition:all .3s}
+.vr-btn:hover{border-color:var(--p);color:var(--p)}
+.hudl-link{display:inline-block;margin:2rem auto 0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--p);text-decoration:none;border:1px solid rgba(200,16,46,.3);padding:.65rem 1.8rem;transition:all .3s}
+.hudl-link:hover{background:rgba(200,16,46,.1)}
+
+/* STRENGTHS */
+.strg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.strc{padding:2.5rem 2rem;background:var(--cd);border-top:2px solid var(--p);transition:transform .3s}
+.strc:hover{transform:translateY(-5px)}
+.stri{font-size:2.5rem;margin-bottom:1rem}
+.strc h4{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--w);letter-spacing:2px;margin-bottom:.75rem}
+.strc p{font-family:'Barlow',sans-serif;font-weight:300;font-size:.9rem;color:var(--g);line-height:1.75}
+
+/* AWARDS */
+.awd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.5rem}
+.awd-card{background:var(--cd);border:1px solid rgba(245,197,24,.12);padding:1.8rem 1.5rem;text-align:center;transition:transform .3s,border-color .3s}
+.awd-card:hover{transform:translateY(-4px);border-color:rgba(245,197,24,.35)}
+.awd-icon{font-size:2.2rem;margin-bottom:.6rem}
+.awd-yr{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--a);margin-bottom:.35rem}
+.awd-name{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--w);letter-spacing:1px;line-height:1.2}
+.awd-desc{font-family:'Barlow',sans-serif;font-size:.78rem;color:var(--g);margin-top:.5rem;line-height:1.5}
+.awd-empty{text-align:center;padding:3rem;font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.12)}
+
+/* COLLEGES */
+.coll-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.coll-card{background:var(--cd);border:1px solid rgba(200,16,46,.1);padding:1.4rem 1.8rem;display:flex;justify-content:space-between;align-items:center;transition:transform .3s,border-color .3s}
+.coll-card:hover{transform:translateY(-3px);border-color:rgba(200,16,46,.25)}
+.coll-name{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:1px;color:var(--w)}
+.coll-conf{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-top:.2rem}
+.coll-badge{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;padding:.28rem .75rem;flex-shrink:0}
+.badge-interest{background:rgba(136,136,136,.08);border:1px solid rgba(136,136,136,.25);color:var(--g)}
+.badge-contacted{background:rgba(200,16,46,.08);border:1px solid rgba(200,16,46,.28);color:var(--p)}
+.badge-offered{background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.28);color:var(--a)}
+.badge-committed{background:rgba(76,175,80,.08);border:1px solid rgba(76,175,80,.28);color:#4caf50}
+
+/* CTA */
+.cta-s{padding:8rem 2rem;text-align:center;background:linear-gradient(180deg,var(--sf) 0%,var(--dk) 100%);position:relative}
+.cta-s::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:80px;background:linear-gradient(to bottom,var(--p),transparent)}
+.cta-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,7vw,5rem);color:var(--w);margin-bottom:1rem;letter-spacing:3px}
+.cta-sub{font-family:'Barlow',sans-serif;font-weight:300;font-size:1rem;color:var(--g);max-width:550px;margin:0 auto 3rem;line-height:1.75}
+.cta-b{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem}
+.btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:4px;text-transform:uppercase;padding:1.1rem 2.8rem;text-decoration:none;transition:all .3s;cursor:pointer;display:inline-block;border:2px solid transparent}
+.btn-p{background:var(--p);color:var(--w);border-color:var(--p)}.btn-p:hover{background:var(--pd);border-color:var(--pd);transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--w);border-color:rgba(255,255,255,.18)}.btn-o:hover{border-color:var(--w);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{padding:2.5rem 2rem;text-align:center;border-top:1px solid rgba(255,255,255,.05)}
+footer p{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.18)}
+
+/* ADMIN */
+.at{text-align:center;padding:2rem 0 .5rem}
+.at button{background:none;border:none;color:#1e1e1e;font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:color .3s}
+.at button:hover{color:#333}
+.ap{max-width:720px;margin:0 auto 5rem;padding:0 1.5rem;display:none}
+.ap.open{display:block}
+.ab{background:var(--cd);border:1px solid rgba(200,16,46,.18);padding:2rem}
+.ab-t{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--w);letter-spacing:2px;margin-bottom:1rem}
+.ab-d{font-family:'Barlow',sans-serif;font-size:.78rem;color:var(--g);margin-bottom:1.5rem;line-height:1.65}
+.ai{width:100%;padding:.7rem 1rem;background:#111;border:1px solid rgba(255,255,255,.07);color:#fff;font-family:'Barlow',sans-serif;font-size:.88rem;outline:none;margin-bottom:.75rem;border-radius:0;transition:border-color .3s}
+.ai:focus{border-color:rgba(200,16,46,.45)}
+select.ai{cursor:pointer}
+textarea.ai{resize:vertical;min-height:80px}
+.al{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--g);display:block;margin-bottom:.3rem}
+.abtn{width:100%;padding:.8rem;background:var(--p);border:none;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:4px;text-transform:uppercase;cursor:pointer;margin-top:.5rem;transition:background .3s}
+.abtn:hover{background:var(--pd)}
+.tabs{display:flex;gap:0;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.05);margin-bottom:2rem}
+.tab{background:transparent;border:none;border-bottom:2px solid transparent;color:var(--g);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.68rem;letter-spacing:3px;text-transform:uppercase;padding:.6rem .95rem;cursor:pointer;margin-bottom:-1px;transition:all .3s}
+.tab.on{color:var(--w);border-bottom-color:var(--p)}
+.tab:hover{color:var(--lt)}
+.a2{display:grid;grid-template-columns:1fr 1fr;gap:0 .75rem}
+.a3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 .75rem}
+.aerr{color:var(--p);font-size:.75rem;margin-bottom:.5rem}
+.aok{color:#4caf50;font-size:.75rem}
+.ahead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:.5rem}
+.ast{font-family:'Barlow',sans-serif;font-size:.7rem;color:#4caf50}
+.asep{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.acl{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.04);gap:.5rem}
+.aclt{color:#fff;font-size:.9rem;font-weight:500;font-family:'Barlow',sans-serif;flex:1}
+.acld{color:#555;font-size:.68rem;margin-top:2px;font-family:'Barlow',sans-serif}
+.aclx{background:none;border:1px solid rgba(255,255,255,.08);color:var(--p);padding:.25rem .6rem;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;transition:all .3s;flex-shrink:0}
+.aclx:hover{background:rgba(200,16,46,.1)}
+.nofire{background:rgba(200,16,46,.07);border:1px solid rgba(200,16,46,.18);padding:1.4rem;margin-bottom:1.5rem;font-family:'Barlow',sans-serif;font-size:.78rem;color:var(--lt);line-height:1.7}
+.nofire b{color:var(--p)}
+.arow-group{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.04);padding:1rem;margin-bottom:.75rem}
+.a-add-row{background:rgba(200,16,46,.12);border:1px solid rgba(200,16,46,.25);color:var(--p);padding:.5rem 1rem;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:3px;text-transform:uppercase;width:100%;margin-top:.5rem;margin-bottom:1rem;transition:background .3s}
+.a-add-row:hover{background:rgba(200,16,46,.22)}
+
+@media(max-width:900px){.bio-grid{grid-template-columns:1fr}.bio-photo{max-height:380px;aspect-ratio:auto}}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.a2{grid-template-columns:1fr}.a3{grid-template-columns:1fr 1fr}.film-top-bar{flex-direction:column;align-items:flex-start}}
+@media(max-width:480px){.sg{grid-template-columns:repeat(2,1fr)}.cbar .sep{display:none}.vg{grid-template-columns:1fr}.a3{grid-template-columns:1fr}.hero-qs{gap:1.2rem}.stabs{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-logo">MT<b>.</b></div>
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#">MT<b>.</b></a>
   <ul class="nav-links">
     <li><a href="#stats">Stats</a></li>
-    <li><a href="#profile">Profile</a></li>
+    <li><a href="#bio">Bio</a></li>
+    <li><a href="#seasons">Seasons</a></li>
     <li><a href="#film">Film</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#colleges">Colleges</a></li>
+    <li><a href="#contact" class="ncta">Contact</a></li>
   </ul>
+  <button class="hamburger" id="hbg" onclick="toggleMob()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
+<div class="mob" id="mob">
+  <a href="#stats" onclick="closeMob()">Stats</a>
+  <div class="mob-line"></div>
+  <a href="#bio" onclick="closeMob()">Bio</a>
+  <div class="mob-line"></div>
+  <a href="#seasons" onclick="closeMob()">Seasons</a>
+  <div class="mob-line"></div>
+  <a href="#film" onclick="closeMob()">Film</a>
+  <div class="mob-line"></div>
+  <a href="#awards" onclick="closeMob()">Awards</a>
+  <div class="mob-line"></div>
+  <a href="#colleges" onclick="closeMob()">Colleges</a>
+  <div class="mob-line"></div>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
 <section class="hero">
-  <div class="hero-bg">MT</div>
+  <div class="hero-bg" id="hero-bg">MT</div>
   <div class="hero-content">
+    <div class="hero-badge"><div class="dot"></div><span id="h-yr">Class of 2027</span></div>
     <div class="hero-pos" id="h-pos">Wide Receiver &bull; Free Safety</div>
     <h1 class="hero-name" id="h-name"><span>Michael</span><span>Toner</span></h1>
     <div class="hero-div"></div>
     <p class="hero-sub" id="h-sub">William S. Hart High School &nbsp;&bull;&nbsp; Santa Clarita, CA &nbsp;&bull;&nbsp; Class of 2027</p>
+    <div class="hero-qs">
+      <div class="hq"><div class="hq-v" id="hq-ht">&#8212;</div><div class="hq-l">Height</div></div>
+      <div class="hq-sep"></div>
+      <div class="hq"><div class="hq-v" id="hq-wt">&#8212;</div><div class="hq-l">Weight</div></div>
+      <div class="hq-sep"></div>
+      <div class="hq"><div class="hq-v" id="hq-40">&#8212;</div><div class="hq-l">40-Yard Dash</div></div>
+      <div class="hq-sep"></div>
+      <div class="hq"><div class="hq-v" id="hq-gpa">&#8212;</div><div class="hq-l">GPA</div></div>
+    </div>
   </div>
   <div class="scroll-i"><span>Scroll</span><div class="scroll-line"></div></div>
 </section>
 
 <div class="cbar">
-  <a href="mailto:michael.toner@email.com" id="cb-em">michael.toner@email.com</a>
+  <a href="#" id="cb-em">michael.toner@email.com</a>
   <span class="sep">|</span>
   <span id="cb-nc">NCAA ID: &#8212;</span>
   <span class="sep">|</span>
-  <a href="#" id="cb-tw" target="_blank">@MichaelToner</a>
+  <span id="cb-tw">@MichaelToner</span>
+  <span class="sep">|</span>
+  <a href="#film" id="cb-hudl-wrap" style="display:none"><span id="cb-hudl">Hudl Profile</span></a>
 </div>
 
 <section class="sec sec-a" id="stats">
-  <div class="sec-in"><div class="sec-l">By The Numbers</div><div class="sec-t">Player Stats</div><div class="sg" id="sg"></div></div>
+  <div class="sec-in">
+    <div class="sec-l reveal">By The Numbers</div>
+    <div class="sec-t reveal d1">Player <span>Measurables</span></div>
+    <div class="sg" id="sg"></div>
+  </div>
+</section>
+
+<section class="sec sec-d" id="bio">
+  <div class="sec-in">
+    <div class="sec-l reveal">Know The Player</div>
+    <div class="sec-t reveal d1">Player <span>Bio</span></div>
+    <div class="bio-grid">
+      <div class="bio-text reveal d2" id="bio-text"></div>
+      <div class="bio-photo reveal d3" id="bio-photo">
+        <div class="bio-ph"><div class="bio-ph-num">#</div><p>Add photo via admin</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-a" id="seasons">
+  <div class="sec-in">
+    <div class="sec-l reveal">Year by Year</div>
+    <div class="sec-t reveal d1">Season <span>Statistics</span></div>
+    <div class="stabs reveal d2">
+      <button class="stab on" id="stab-wr" onclick="switchSeasonTab('wr')">WR Stats</button>
+      <button class="stab" id="stab-fs" onclick="switchSeasonTab('fs')">FS Stats</button>
+    </div>
+    <div class="tblwrap reveal d3" id="season-tbl"></div>
+  </div>
+</section>
+
+<section class="sec sec-d" id="film" style="text-align:center">
+  <div class="sec-in">
+    <div class="sec-l reveal">See The Work</div>
+    <div class="sec-t reveal d1">Game Film &amp; <span>Highlights</span></div>
+  </div>
+  <div id="film-area"></div>
+  <div id="hudl-btn-wrap"></div>
+</section>
+
+<section class="sec sec-a">
+  <div class="sec-in">
+    <div class="sec-l reveal">What I Bring</div>
+    <div class="sec-t reveal d1">Player <span>Strengths</span></div>
+    <div class="strg" id="strg"></div>
+  </div>
+</section>
+
+<section class="sec sec-d" id="awards">
+  <div class="sec-in">
+    <div class="sec-l reveal">Recognition</div>
+    <div class="sec-t reveal d1">Awards &amp; <span>Honors</span></div>
+    <div id="awd-area"></div>
+  </div>
+</section>
+
+<section class="sec sec-a" id="colleges">
+  <div class="sec-in">
+    <div class="sec-l reveal">Recruiting</div>
+    <div class="sec-t reveal d1">College <span>Interest</span></div>
+    <div id="coll-area"></div>
+  </div>
 </section>
 
 <section class="sec sec-d" id="profile">
-  <div class="sec-in"><div class="sec-l">Know The Player</div><div class="sec-t">Player Profile</div><div class="pg" id="pg"></div></div>
-</section>
-
-<section class="sec sec-a" id="film" style="text-align:center">
-  <div class="sec-in"><div class="sec-l">See The Work</div><div class="sec-t">Game Film &amp; Highlights</div></div>
-  <div id="fa"></div>
-</section>
-
-<section class="sec sec-d">
-  <div class="sec-in"><div class="sec-l">Two-Way Threat</div><div class="sec-t">What I Bring</div><div class="strg" id="strg"></div></div>
+  <div class="sec-in">
+    <div class="sec-l reveal">Full Profile</div>
+    <div class="sec-t reveal d1">Player <span>Profile</span></div>
+    <div class="pg reveal d2" id="pg"></div>
+  </div>
 </section>
 
 <section class="cta-s" id="contact">
-  <div class="cta-t">Let's Connect</div>
-  <p class="cta-sub">I'm looking for the right program to develop as a player and earn my degree. Coaches &#8212; I'd love to hear from you.</p>
-  <div class="cta-b">
-    <a href="mailto:michael.toner@email.com" class="btn btn-p" id="cta-em">Email Me</a>
+  <div class="cta-t reveal">Let's Connect</div>
+  <p class="cta-sub reveal d1">Looking for the right program to develop as a player and earn my degree. Coaches &#8212; I'd love to hear from you.</p>
+  <div class="cta-b reveal d2">
+    <a href="#" class="btn btn-p" id="cta-em">Email Me</a>
     <a href="#film" class="btn btn-o">View Film</a>
   </div>
 </section>
@@ -194,7 +391,7 @@
       <div class="ab-t">Admin Login</div>
       <p class="ab-d">Enter your password to edit your profile.</p>
       <input type="password" class="ai" id="pwi" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()">
-      <div class="aerr" id="pwe" style="display:none">Wrong password.</div>
+      <div class="aerr" id="pwe" style="display:none">Wrong password. Try again.</div>
       <button class="abtn" onclick="doLogin()">Login</button>
     </div>
     <div id="aed" style="display:none">
@@ -211,33 +408,31 @@
 <footer><p id="ft">Michael Toner &bull; Class of 2027 &bull; WR / FS &bull; William S. Hart High School</p></footer>
 
 <script>
-/* ═══════════════════════════════════════════════════════════
-   FIREBASE CONFIG — REPLACE THESE VALUES WITH YOUR OWN
-   
-   SETUP STEPS:
+/* ═══════════════════════════════════════════════════════════════════
+   FIREBASE CONFIG — REPLACE THESE VALUES WITH YOUR OWN PROJECT
+
+   SETUP (free, no credit card):
    1. Go to https://console.firebase.google.com
-   2. Click "Create a project" (free, no credit card needed)
-   3. Name it anything, disable Analytics, click Create
-   4. Click Build > Realtime Database > Create Database
-   5. Pick any location > Start in TEST MODE > Enable
-   6. Go to the Rules tab and change to:
-      { "rules": { ".read": true, ".write": true } }
-      Click Publish
-   7. Click gear icon > Project Settings > scroll down
-   8. Click the web icon </> to add a web app
-   9. Name it anything > Register > copy the config values
-   10. Paste them below replacing the PASTE_YOUR... text
-   11. Re-upload this file to GitHub
-   ═══════════════════════════════════════════════════════════ */
+   2. Create a project, disable Analytics, click Create
+   3. Build > Realtime Database > Create Database
+   4. Pick any region, Start in TEST MODE, Enable
+   5. Rules tab: paste {"rules":{".read":true,".write":true}} and Publish
+   6. Gear > Project Settings > scroll down > Web icon </>
+   7. Register app, copy the firebaseConfig values below
+   8. Save this file - site will auto-update
+═══════════════════════════════════════════════════════════════════ */
 var firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY_HERE",
-  authDomain: "PASTE_YOUR_AUTH_DOMAIN_HERE",
-  databaseURL: "PASTE_YOUR_DATABASE_URL_HERE",
-  projectId: "PASTE_YOUR_PROJECT_ID_HERE",
-  storageBucket: "PASTE_YOUR_STORAGE_BUCKET_HERE",
+  apiKey:            "PASTE_YOUR_API_KEY_HERE",
+  authDomain:        "PASTE_YOUR_AUTH_DOMAIN_HERE",
+  databaseURL:       "PASTE_YOUR_DATABASE_URL_HERE",
+  projectId:         "PASTE_YOUR_PROJECT_ID_HERE",
+  storageBucket:     "PASTE_YOUR_STORAGE_BUCKET_HERE",
   messagingSenderId: "PASTE_YOUR_SENDER_ID_HERE",
-  appId: "PASTE_YOUR_APP_ID_HERE"
+  appId:             "PASTE_YOUR_APP_ID_HERE"
 };
+
+/* ═══ CHANGE THIS PASSWORD ═══ */
+var PASS = "GoHart2027";
 
 var fbOK = false, db = null;
 try {
@@ -246,173 +441,227 @@ try {
     db = firebase.database();
     fbOK = true;
   }
-} catch(e) { console.log("Firebase init error", e); }
+} catch(e) { console.log("Firebase:", e); }
 
-/* ═══ PASSWORD ═══ */
-var PASS = "GoHart2027";
-
-/* ═══ DEFAULTS ═══ */
 var D = {
-  name:"Michael Toner",positions:"Wide Receiver \u2022 Free Safety",
-  posPri:"WR",posSec:"FS",school:"William S. Hart High School",
-  loc:"Santa Clarita, CA",yr:"2027",gpa:"3.5",
-  ht:"\u2014",wt:"\u2014",forty:"\u2014",vert:"\u2014",shut:"\u2014",bj:"\u2014",
-  sat:"\u2014",major:"\u2014",elig:"\u2014",ncaa:"\u2014",
-  email:"michael.toner@email.com",phone:"\u2014",
-  tw:"@MichaelToner",ig:"@MichaelToner",hudl:"",
-  s1t:"Versatility",s1d:"Two-way player with the ability to impact the game on both sides of the ball. Equally dangerous as a route runner and a ball hawk in the secondary.",
-  s2t:"Student Athlete",s2d:"3.5 GPA \u2014 committed to excellence in the classroom and on the field. Academic eligibility is never a question.",
-  s3t:"Compete & Lead",s3d:"High football IQ with the competitive fire to make plays in big moments. Trusted by teammates and coaches to deliver when it counts."
+  name:"Michael Toner", positions:"Wide Receiver • Free Safety",
+  posPri:"WR", posSec:"FS",
+  school:"William S. Hart High School", loc:"Santa Clarita, CA", yr:"2027",
+  gpa:"3.5",
+  ht:"—", wt:"—", forty:"—", vert:"—", shut:"—", bj:"—",
+  sat:"—", major:"—", elig:"—", ncaa:"—",
+  email:"michael.toner@email.com", phone:"—",
+  tw:"@MichaelToner", ig:"@MichaelToner", hudl:"",
+  bio:"Michael Toner is a versatile two-way athlete for the William S. Hart High School Indians, lining up as both a Wide Receiver and Free Safety. A member of the Class of 2027, Michael brings a combination of athleticism, football IQ, and competitive drive to every snap.\n\nOn offense, his crisp route running and reliable hands make him a dependable target at all three levels of the field. On defense, his instincts, range, and ability to read the quarterback allow him to impact the game as a ball hawk in the secondary.\n\nMichael is a committed student-athlete who takes pride in his performance in the classroom and on the field.",
+  photoUrl:"",
+  s1t:"Versatility", s1d:"Two-way player with the ability to impact the game on both sides of the ball. Equally dangerous as a route runner and a ball hawk in the secondary.",
+  s2t:"Student Athlete", s2d:"3.5 GPA — committed to excellence in the classroom and on the field. Academic eligibility is never a question.",
+  s3t:"Compete & Lead", s3d:"High football IQ with the competitive fire to make plays in big moments. Trusted by teammates and coaches to deliver when it counts."
 };
-var clips = [], auth = false, ctab = "stats";
+
+var clips = [], wr_seasons = [], fs_seasons = [], awards = [], colleges = [];
+var auth = false, ctab = "measurables", activeSeasonTab = "wr";
 
 function esc(s){var d=document.createElement("div");d.textContent=s||"";return d.innerHTML}
+function gid(x){return document.getElementById(x)}
 
-/* ═══ LOAD ═══ */
 function load() {
   if (fbOK) {
-    db.ref("profile").on("value", function(s) {
-      if (s.val()) { var v=s.val(); for(var k in v) D[k]=v[k]; }
-      render();
-    });
-    db.ref("clips").on("value", function(s) {
-      clips = s.val() ? Object.values(s.val()) : [];
-      renderFilm();
-    });
-  } else { render(); renderFilm(); }
+    db.ref("profile").on("value", function(s){ if(s.val()){var v=s.val();for(var k in v)D[k]=v[k];} render(); });
+    db.ref("clips").on("value", function(s){ clips=s.val()?Object.values(s.val()):[];renderFilm(); });
+    db.ref("wr_seasons").on("value", function(s){ wr_seasons=s.val()?Object.values(s.val()):[];renderSeasons(); });
+    db.ref("fs_seasons").on("value", function(s){ fs_seasons=s.val()?Object.values(s.val()):[];renderSeasons(); });
+    db.ref("awards").on("value", function(s){ awards=s.val()?Object.values(s.val()):[];renderAwards(); });
+    db.ref("colleges").on("value", function(s){ colleges=s.val()?Object.values(s.val()):[];renderColleges(); });
+  } else {
+    render(); renderFilm(); renderSeasons(); renderAwards(); renderColleges();
+  }
 }
 
-function saveProf() {
-  if (fbOK) db.ref("profile").set(D).then(flash);
-  else { flash(); render(); }
-}
+function saveProf(){ if(fbOK)db.ref("profile").set(D).then(flash); else{flash();render();} }
+function flash(){var e=gid("smsg");e.style.display="inline";setTimeout(function(){e.style.display="none"},2200);}
 
-function saveClip(c) {
-  if (fbOK) db.ref("clips/"+c.id).set(c);
-  else { clips.push(c); renderFilm(); }
-}
+function render(){
+  document.title = D.name+" | "+D.posPri+"/"+D.posSec+" | Class of "+D.yr;
+  gid("h-pos").innerHTML = esc(D.positions);
+  gid("h-yr").textContent = "Class of "+D.yr;
+  gid("h-name").innerHTML = D.name.split(" ").map(function(w){return "<span>"+esc(w)+"</span>"}).join("");
+  gid("h-sub").innerHTML = esc(D.school)+" &nbsp;&bull;&nbsp; "+esc(D.loc)+" &nbsp;&bull;&nbsp; Class of "+esc(D.yr);
+  gid("hero-bg").textContent = D.name.split(" ").map(function(w){return w[0]}).join("");
+  gid("hq-ht").textContent = D.ht;
+  gid("hq-wt").textContent = D.wt;
+  gid("hq-40").textContent = D.forty;
+  gid("hq-gpa").textContent = D.gpa;
+  gid("cb-em").textContent = D.email;
+  gid("cb-em").href = "mailto:"+D.email;
+  gid("cb-nc").textContent = D.ncaa!=="—"?"NCAA ID: "+D.ncaa:"NCAA ID: —";
+  gid("cb-tw").textContent = D.tw;
+  if(D.hudl){gid("cb-hudl-wrap").style.display="";gid("cb-hudl").textContent="Hudl Profile";gid("cb-hudl-wrap").href=D.hudl;}
+  else{gid("cb-hudl-wrap").style.display="none";}
+  gid("cta-em").href = "mailto:"+D.email;
+  gid("cta-em").textContent = "Email Me";
 
-function delClip(id) {
-  if (fbOK) db.ref("clips/"+id).remove();
-  else { clips=clips.filter(function(c){return c.id!==id}); renderFilm(); }
-}
+  var st=[{v:D.posPri,l:"Primary Position"},{v:D.posSec,l:"Secondary Position"},{v:D.ht,l:"Height"},{v:D.wt,l:"Weight"},{v:D.forty,l:"40-Yard Dash"},{v:D.vert,l:"Vertical Jump"},{v:D.shut,l:"Shuttle"},{v:D.bj,l:"Broad Jump"},{v:D.gpa,l:"GPA",gold:1},{v:D.yr,l:"Grad Year"}];
+  gid("sg").innerHTML = st.map(function(s){return '<div class="sc reveal"><div class="sv'+(s.gold?' gold':'')+'">'+esc(s.v)+'</div><div class="sl">'+s.l+'</div></div>';}).join("");
 
-function flash() {
-  var e=document.getElementById("smsg");
-  e.style.display="inline";
-  setTimeout(function(){e.style.display="none"},2000);
-}
+  var bioHtml = D.bio.split("\n\n").map(function(p){return "<p>"+esc(p)+"</p>"}).join("");
+  var tags = [esc(D.posPri),esc(D.posSec),"Class of "+esc(D.yr),esc(D.school),"GPA: "+esc(D.gpa)];
+  gid("bio-text").innerHTML = bioHtml+'<div class="bio-tags">'+tags.map(function(t){return '<span class="bio-tag">'+t+'</span>'}).join("")+'</div>';
 
-/* ═══ RENDER ═══ */
-function render() {
-  document.getElementById("h-pos").innerHTML = esc(D.positions);
-  document.getElementById("h-name").innerHTML = D.name.split(" ").map(function(w){return "<span>"+esc(w)+"</span>"}).join("");
-  document.getElementById("h-sub").innerHTML = esc(D.school)+" &nbsp;&bull;&nbsp; "+esc(D.loc)+" &nbsp;&bull;&nbsp; Class of "+esc(D.yr);
-  document.getElementById("cb-em").textContent = D.email;
-  document.getElementById("cb-em").href = "mailto:"+D.email;
-  document.getElementById("cb-nc").textContent = D.ncaa!=="\u2014"?"NCAA ID: "+D.ncaa:"NCAA ID: \u2014";
-  document.getElementById("cb-tw").textContent = D.tw;
-  document.getElementById("cta-em").href = "mailto:"+D.email;
-
-  var st=[{v:D.posPri,l:"Primary Position"},{v:D.posSec,l:"Secondary Position"},{v:D.gpa,l:"GPA"},{v:D.yr,l:"Class"},{v:D.ht,l:"Height"},{v:D.wt,l:"Weight"},{v:D.forty,l:"40-Yard Dash"},{v:D.vert,l:"Vertical"},{v:D.shut,l:"Shuttle"},{v:D.bj,l:"Broad Jump"}];
-  document.getElementById("sg").innerHTML = st.map(function(s){return '<div class="sc"><div class="sv">'+esc(s.v)+'</div><div class="sl">'+s.l+'</div></div>'}).join("");
+  if(D.photoUrl){
+    gid("bio-photo").innerHTML = '<img src="'+esc(D.photoUrl)+'" alt="'+esc(D.name)+'" onerror="this.parentNode.innerHTML=\'<div class=bio-ph><div class=bio-ph-num>#</div><p>Photo not found</p></div>\'">';
+  } else {
+    gid("bio-photo").innerHTML = '<div class="bio-ph"><div class="bio-ph-num">#</div><p>Add photo via admin</p></div>';
+  }
 
   var bl=[
     {t:"Personal Info",i:[{l:"Full Name",v:D.name},{l:"High School",v:D.school},{l:"Location",v:D.loc},{l:"Graduation",v:D.yr},{l:"GPA",v:D.gpa,h:1}]},
-    {t:"Academics & Eligibility",i:[{l:"GPA",v:D.gpa,h:1},{l:"SAT / ACT",v:D.sat},{l:"Intended Major",v:D.major},{l:"NCAA Eligibility",v:D.elig},{l:"NCAA ID",v:D.ncaa}]},
-    {t:"Contact",i:[{l:"Email",v:D.email},{l:"Phone",v:D.phone},{l:"Twitter / X",v:D.tw},{l:"Instagram",v:D.ig},{l:"Hudl",v:D.hudl||"\u2014"}]}
+    {t:"Academics",i:[{l:"GPA",v:D.gpa,h:1},{l:"SAT / ACT",v:D.sat},{l:"Intended Major",v:D.major},{l:"NCAA Eligibility",v:D.elig},{l:"NCAA ID",v:D.ncaa}]},
+    {t:"Contact",i:[{l:"Email",v:D.email},{l:"Phone",v:D.phone},{l:"Twitter / X",v:D.tw},{l:"Instagram",v:D.ig},{l:"Hudl",v:D.hudl||"—"}]}
   ];
-  document.getElementById("pg").innerHTML = bl.map(function(b){return '<div class="pb"><h3>'+b.t+'</h3>'+b.i.map(function(x){return '<div class="pi"><span class="pl">'+x.l+'</span><span class="pv'+(x.h?' hl':'')+'">'+esc(x.v)+'</span></div>'}).join("")+'</div>'}).join("");
+  gid("pg").innerHTML = bl.map(function(b){return '<div class="pb reveal"><h3>'+b.t+'</h3>'+b.i.map(function(x){return '<div class="pi"><span class="pl">'+x.l+'</span><span class="pv'+(x.h?' hl':'')+'">'+esc(x.v)+'</span></div>';}).join("")+'</div>';}).join("");
 
-  var sr=[{ic:"\u26A1",t:D.s1t,d:D.s1d},{ic:"\uD83C\uDFC6",t:D.s2t,d:D.s2d},{ic:"\uD83D\uDCA5",t:D.s3t,d:D.s3d}];
-  document.getElementById("strg").innerHTML = sr.map(function(s){return '<div class="strc"><div class="stri">'+s.ic+'</div><h4>'+esc(s.t)+'</h4><p>'+esc(s.d)+'</p></div>'}).join("");
+  var sr=[{ic:"⚡",t:D.s1t,d:D.s1d},{ic:"🏆",t:D.s2t,d:D.s2d},{ic:"💥",t:D.s3t,d:D.s3d}];
+  gid("strg").innerHTML = sr.map(function(s){return '<div class="strc reveal"><div class="stri">'+s.ic+'</div><h4>'+esc(s.t)+'</h4><p>'+esc(s.d)+'</p></div>';}).join("");
 
-  document.getElementById("ft").innerHTML = esc(D.name)+" &bull; Class of "+esc(D.yr)+" &bull; "+esc(D.posPri)+" / "+esc(D.posSec)+" &bull; "+esc(D.school);
+  gid("ft").innerHTML = esc(D.name)+" &bull; Class of "+esc(D.yr)+" &bull; "+esc(D.posPri)+" / "+esc(D.posSec)+" &bull; "+esc(D.school);
+  initReveal();
 }
 
-function renderFilm() {
-  var a = document.getElementById("fa");
-  if (!clips.length) {
-    a.innerHTML = '<div class="fp"><svg width="60" height="60" viewBox="0 0 64 64" fill="none" stroke="#c8102e" stroke-width="1.5"><circle cx="32" cy="32" r="28"/><polygon points="26,20 26,44 46,32" fill="#c8102e" stroke="none"/></svg><p>Highlight Reel Coming Soon</p></div>';
-    return;
+function getEmbed(u){var m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);if(m)return "https://www.youtube.com/embed/"+m[1];var h=u.match(/hudl\.com\/video\/([a-zA-Z0-9]+)/);if(h)return "https://www.hudl.com/embed/video/"+h[1];return u;}
+function isEmbeddable(u){return u.indexOf("youtube")>-1||u.indexOf("youtu.be")>-1||u.indexOf("hudl.com")>-1;}
+
+function renderFilm(){
+  var a=gid("film-area"),hb=gid("hudl-btn-wrap");
+  hb.innerHTML=D.hudl?'<a href="'+esc(D.hudl)+'" target="_blank" rel="noopener" class="hudl-link">View Full Hudl Profile &#8594;</a>':'';
+  if(!clips.length){a.innerHTML='<div class="fp"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#c8102e" stroke-width="1.5"><circle cx="32" cy="32" r="28"/><polygon points="26,20 26,44 46,32" fill="rgba(200,16,46,.7)" stroke="none"/></svg><p>Highlight Reel Coming Soon</p><p style="font-size:.65rem;opacity:.5">Log in as Admin to add videos</p></div>';return;}
+  var featured=clips[0],rest=clips.slice(1),featEmbed=isEmbeddable(featured.url);
+  var featHtml='<div class="film-top reveal">'+(featEmbed?'<iframe src="'+esc(getEmbed(featured.url))+'" allowfullscreen title="'+esc(featured.title)+'"></iframe>':'<a href="'+esc(featured.url)+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#111;color:var(--p);text-decoration:none;font-family:\'Barlow Condensed\',sans-serif;letter-spacing:3px;font-size:.85rem">&#9654; Open Highlight</a>')+'<div class="film-top-bar"><div class="film-top-title">'+esc(featured.title)+'</div><div class="film-top-right"><span class="film-top-date">'+esc(featured.date)+'</span><span class="film-featured-badge">Featured</span>'+(auth?'<button class="vr-btn" onclick="delClip(\''+featured.id+'\')">Remove</button>':'')+'</div></div></div>';
+  var gridHtml=rest.length?'<div class="vg">'+rest.map(function(h){var ev=isEmbeddable(h.url);return '<div class="vc reveal">'+(ev?'<iframe src="'+esc(getEmbed(h.url))+'" allowfullscreen title="'+esc(h.title)+'"></iframe>':'<a href="'+esc(h.url)+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#111;color:var(--p);text-decoration:none;font-family:\'Barlow Condensed\',sans-serif;letter-spacing:3px;font-size:.85rem">&#9654; Open</a>')+'<div class="vi"><div><div class="vt">'+esc(h.title)+'</div><div class="vd">'+esc(h.date)+'</div></div>'+(auth?'<button class="vr-btn" onclick="delClip(\''+h.id+'\')">Remove</button>':'')+'</div></div>';}).join("")+'</div>':'';
+  a.innerHTML=featHtml+gridHtml;initReveal();
+}
+
+function switchSeasonTab(t){
+  activeSeasonTab=t;
+  gid("stab-wr").className="stab"+(t==="wr"?" on":"");
+  gid("stab-fs").className="stab"+(t==="fs"?" on":"");
+  renderSeasons();
+}
+
+function renderSeasons(){
+  var el=gid("season-tbl");
+  if(activeSeasonTab==="wr"){
+    if(!wr_seasons.length){el.innerHTML='<div class="no-data">No WR stats yet &mdash; add via Admin panel</div>';return;}
+    var sorted=wr_seasons.slice().sort(function(a,b){return (a.yr||"").localeCompare(b.yr||"")});
+    var totRec=0,totYds=0,totTd=0;
+    sorted.forEach(function(r){totRec+=parseInt(r.rec)||0;totYds+=parseInt(r.yds)||0;totTd+=parseInt(r.td)||0;});
+    var avgYpc=totRec?(totYds/totRec).toFixed(1):"—";
+    el.innerHTML='<table class="stbl"><thead><tr><th>Season</th><th>Team</th><th>GP</th><th>REC</th><th>YDS</th><th>AVG</th><th>TD</th><th>LONG</th></tr></thead><tbody>'+sorted.map(function(r){return '<tr><td>'+esc(r.yr||"")+'</td><td>'+esc(r.team||"")+'</td><td>'+esc(r.gp||"—")+'</td><td>'+esc(r.rec||"—")+'</td><td class="hi">'+esc(r.yds||"—")+'</td><td>'+esc(r.avg||"—")+'</td><td class="hi">'+esc(r.td||"—")+'</td><td>'+esc(r.lng||"—")+'</td></tr>';}).join("")+'<tr class="tot"><td colspan="3">Career Totals</td><td>'+totRec+'</td><td class="hi">'+totYds+'</td><td>'+avgYpc+'</td><td class="hi">'+totTd+'</td><td></td></tr></tbody></table>';
+  } else {
+    if(!fs_seasons.length){el.innerHTML='<div class="no-data">No FS stats yet &mdash; add via Admin panel</div>';return;}
+    var sorted2=fs_seasons.slice().sort(function(a,b){return (a.yr||"").localeCompare(b.yr||"")});
+    var totTkl=0,totInt=0,totPbu=0;
+    sorted2.forEach(function(r){totTkl+=(parseInt(r.solo)||0)+(parseInt(r.ast)||0);totInt+=parseInt(r.int_n)||0;totPbu+=parseInt(r.pbu)||0;});
+    el.innerHTML='<table class="stbl"><thead><tr><th>Season</th><th>Team</th><th>GP</th><th>TKL</th><th>SOLO</th><th>AST</th><th>INT</th><th>PBU</th><th>FF</th></tr></thead><tbody>'+sorted2.map(function(r){var tkl=(parseInt(r.solo)||0)+(parseInt(r.ast)||0);return '<tr><td>'+esc(r.yr||"")+'</td><td>'+esc(r.team||"")+'</td><td>'+esc(r.gp||"—")+'</td><td>'+tkl+'</td><td>'+esc(r.solo||"—")+'</td><td>'+esc(r.ast||"—")+'</td><td class="hi">'+esc(r.int_n||"—")+'</td><td>'+esc(r.pbu||"—")+'</td><td>'+esc(r.ff||"—")+'</td></tr>';}).join("")+'<tr class="tot"><td colspan="3">Career Totals</td><td>'+totTkl+'</td><td colspan="2"></td><td class="hi">'+totInt+'</td><td>'+totPbu+'</td><td></td></tr></tbody></table>';
   }
-  a.innerHTML = '<div class="vg">'+clips.map(function(h){
-    var em=getEmbed(h.url), iv=isVid(h.url);
-    return '<div class="vc">'+(iv?'<iframe src="'+em+'" allowfullscreen title="'+esc(h.title)+'"></iframe>':'<a href="'+esc(h.url)+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#111;color:#c8102e;text-decoration:none;font-family:Barlow Condensed,sans-serif;letter-spacing:2px;font-size:.85rem">&#9654; Open Highlight</a>')+'<div class="vi"><div><div class="vt">'+esc(h.title)+'</div><div class="vd">'+esc(h.date)+'</div></div>'+(auth?'<button class="vr-btn" onclick="delClip(\''+h.id+'\')">Remove</button>':'')+'</div></div>';
-  }).join("")+'</div>';
 }
 
-function getEmbed(u){var m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);if(m)return"https://www.youtube.com/embed/"+m[1];var h=u.match(/hudl\.com\/video\/([a-zA-Z0-9]+)/);if(h)return"https://www.hudl.com/embed/video/"+h[1];return u}
-function isVid(u){return u.indexOf("youtube")>-1||u.indexOf("youtu.be")>-1||u.indexOf("hudl.com")>-1}
+function renderAwards(){
+  var el=gid("awd-area");
+  if(!awards.length){el.innerHTML='<div class="awd-empty">No awards added yet &mdash; add via Admin panel</div>';return;}
+  el.innerHTML='<div class="awd-grid">'+awards.map(function(a){return '<div class="awd-card reveal"><div class="awd-icon">'+esc(a.icon||"🏆")+'</div><div class="awd-yr">'+esc(a.yr||"")+'</div><div class="awd-name">'+esc(a.name||"")+'</div><div class="awd-desc">'+esc(a.desc||"")+'</div></div>';}).join("")+'</div>';
+  initReveal();
+}
 
-/* ═══ ADMIN ═══ */
-function togAdm(){var p=document.getElementById("ap");p.classList.toggle("open");document.getElementById("togBtn").textContent=p.classList.contains("open")?"Close Admin":"\u2699"}
+function renderColleges(){
+  var el=gid("coll-area");
+  if(!colleges.length){el.innerHTML='<div style="text-align:center;padding:3rem;font-family:\'Barlow Condensed\',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.12)">No schools added yet &mdash; add via Admin panel</div>';return;}
+  var sc={interest:"badge-interest",contacted:"badge-contacted",offered:"badge-offered",committed:"badge-committed"};
+  var sl={interest:"Interest",contacted:"Contacted",offered:"Offered",committed:"Committed"};
+  el.innerHTML='<div class="coll-grid">'+colleges.map(function(c){var s=sc[c.status||"interest"]||"badge-interest",l=sl[c.status||"interest"]||"Interest";return '<div class="coll-card reveal"><div><div class="coll-name">'+esc(c.name||"")+'</div><div class="coll-conf">'+esc(c.conf||"")+'</div></div><span class="coll-badge '+s+'">'+l+'</span></div>';}).join("")+'</div>';
+  initReveal();
+}
+
+function saveClip(c){if(fbOK)db.ref("clips/"+c.id).set(c);else{clips.push(c);renderFilm();}}
+function delClip(id){if(fbOK)db.ref("clips/"+id).remove();else{clips=clips.filter(function(c){return c.id!==id});renderFilm();}}
+function saveWRSeason(s){if(fbOK)db.ref("wr_seasons/"+s.id).set(s);else{wr_seasons.push(s);renderSeasons();}}
+function delWRSeason(id){if(fbOK)db.ref("wr_seasons/"+id).remove();else{wr_seasons=wr_seasons.filter(function(s){return s.id!==id});renderSeasons();}}
+function saveFSSeason(s){if(fbOK)db.ref("fs_seasons/"+s.id).set(s);else{fs_seasons.push(s);renderSeasons();}}
+function delFSSeason(id){if(fbOK)db.ref("fs_seasons/"+id).remove();else{fs_seasons=fs_seasons.filter(function(s){return s.id!==id});renderSeasons();}}
+function saveAward(a){if(fbOK)db.ref("awards/"+a.id).set(a);else{awards.push(a);renderAwards();}}
+function delAward(id){if(fbOK)db.ref("awards/"+id).remove();else{awards=awards.filter(function(a){return a.id!==id});renderAwards();}}
+function saveCollege(c){if(fbOK)db.ref("colleges/"+c.id).set(c);else{colleges.push(c);renderColleges();}}
+function delCollege(id){if(fbOK)db.ref("colleges/"+id).remove();else{colleges=colleges.filter(function(c){return c.id!==id});renderColleges();}}
+
+function togAdm(){var p=gid("ap");p.classList.toggle("open");gid("togBtn").textContent=p.classList.contains("open")?"Close":"⚙";}
 
 function doLogin(){
-  if(document.getElementById("pwi").value===PASS){
-    auth=true;
-    document.getElementById("alogin").style.display="none";
-    document.getElementById("aed").style.display="block";
-    mkTabs();rTab();renderFilm();
-  } else document.getElementById("pwe").style.display="block";
+  if(gid("pwi").value===PASS){
+    auth=true;gid("alogin").style.display="none";gid("aed").style.display="block";mkTabs();rTab();renderFilm();
+  } else {gid("pwe").style.display="block";}
 }
 
-var TABS=[{k:"stats",l:"Stats"},{k:"personal",l:"Personal"},{k:"academics",l:"Academics"},{k:"contact",l:"Contact"},{k:"strengths",l:"Strengths"},{k:"highlights",l:"Highlights"}];
+var TABS=[{k:"measurables",l:"Measurables"},{k:"profile",l:"Profile"},{k:"bio",l:"Bio & Photo"},{k:"seasons_wr",l:"WR Seasons"},{k:"seasons_fs",l:"FS Seasons"},{k:"awards",l:"Awards"},{k:"colleges",l:"Colleges"},{k:"strengths",l:"Strengths"},{k:"highlights",l:"Highlights"}];
 
-function mkTabs(){document.getElementById("tabs").innerHTML=TABS.map(function(t){return '<button class="tab'+(t.k===ctab?' on':'')+'" onclick="sw(\''+t.k+'\')">'+t.l+'</button>'}).join("")}
-function sw(k){ctab=k;mkTabs();rTab()}
-
-function fi(label,key,ph){return '<div><label class="al">'+label+'</label><input class="ai" value="'+esc(D[key])+'" oninput="D[\''+key+'\']=this.value" placeholder="'+(ph||'')+'"></div>'}
-function fa(label,key){return '<div><label class="al">'+label+'</label><textarea class="ai" oninput="D[\''+key+'\']=this.value">'+esc(D[key])+'</textarea></div>'}
+function mkTabs(){gid("tabs").innerHTML=TABS.map(function(t){return '<button class="tab'+(t.k===ctab?" on":"")+'" onclick="sw(\''+t.k+'\')">'+t.l+'</button>';}).join("");}
+function sw(k){ctab=k;mkTabs();rTab();}
+function fi(lbl,key,ph){return '<div><label class="al">'+lbl+'</label><input class="ai" value="'+esc(D[key]||"")+'" oninput="D[\''+key+'\']=this.value" placeholder="'+(ph||'')+'"></div>';}
+function fa(lbl,key){return '<div><label class="al">'+lbl+'</label><textarea class="ai" oninput="D[\''+key+'\']=this.value">'+esc(D[key]||"")+'</textarea></div>';}
 
 function rTab(){
-  var c=document.getElementById("ac"),h="";
-  if(!fbOK) h+='<div class="nofire"><b>Firebase not connected yet.</b> Follow the setup instructions in this file to connect Firebase. Until then, changes won\'t save permanently.</div>';
-
-  if(ctab==="stats"){
-    h+='<div class="a2">'+fi("Height","ht","6'1\"")+fi("Weight","wt","185 lbs")+'</div>';
-    h+='<div class="a2">'+fi("40-Yard Dash","forty","4.52")+fi("Vertical","vert","34\"")+'</div>';
-    h+='<div class="a2">'+fi("Shuttle","shut","4.15")+fi("Broad Jump","bj","9'8\"")+'</div>';
-    h+='<div class="a2">'+fi("Primary Position","posPri","WR")+fi("Secondary Position","posSec","FS")+'</div>';
-    h+=fi("Positions Display","positions","Wide Receiver \u2022 Free Safety");
-    h+='<button class="abtn" onclick="saveProf();render()">Save Stats</button>';
-  } else if(ctab==="personal"){
-    h+=fi("Full Name","name")+fi("High School","school")+fi("Location","loc");
-    h+='<div class="a2">'+fi("Class Year","yr")+fi("GPA","gpa")+'</div>';
-    h+='<button class="abtn" onclick="saveProf();render()">Save Personal Info</button>';
-  } else if(ctab==="academics"){
-    h+=fi("SAT / ACT","sat","1200 SAT")+fi("Intended Major","major","Business")+fi("NCAA Eligibility","elig","Eligible")+fi("NCAA ID","ncaa","2401234567");
-    h+='<button class="abtn" onclick="saveProf();render()">Save Academics</button>';
-  } else if(ctab==="contact"){
-    h+=fi("Email","email","your@email.com")+fi("Phone","phone","(661) 555-1234")+fi("Twitter / X","tw","@handle")+fi("Instagram","ig","@handle")+fi("Hudl Link","hudl","https://www.hudl.com/...");
-    h+='<button class="abtn" onclick="saveProf();render()">Save Contact Info</button>';
+  var c=gid("ac"),h="";
+  if(!fbOK) h+='<div class="nofire"><b>Firebase not connected.</b> Follow the setup instructions in the HTML file. Changes won\'t persist until connected.</div>';
+  if(ctab==="measurables"){
+    h+='<div class="a2">'+fi("Height","ht","6\'1\"")+fi("Weight","wt","185 lbs")+'</div><div class="a2">'+fi("40-Yard Dash","forty","4.52")+fi("Vertical Jump","vert","34\"")+'</div><div class="a2">'+fi("Shuttle Time","shut","4.15")+fi("Broad Jump","bj","9\'8\"")+'</div><div class="a2">'+fi("Primary Position","posPri","WR")+fi("Secondary Position","posSec","FS")+'</div>'+fi("Positions Display (hero)","positions","Wide Receiver • Free Safety");
+    h+='<button class="abtn" onclick="saveProf();render()">Save Measurables</button>';
+  } else if(ctab==="profile"){
+    h+='<div class="asep">'+fi("Full Name","name")+fi("High School","school")+'<div class="a2">'+fi("Location","loc")+fi("Class Year","yr")+'</div></div><div class="asep">'+fi("GPA","gpa")+fi("SAT / ACT","sat")+fi("Intended Major","major")+fi("NCAA Eligibility","elig")+fi("NCAA ID #","ncaa")+'</div>'+fi("Email","email")+fi("Phone","phone")+'<div class="a2">'+fi("Twitter / X","tw","@handle")+fi("Instagram","ig","@handle")+'</div>'+fi("Hudl Profile URL","hudl","https://www.hudl.com/profile/...");
+    h+='<button class="abtn" onclick="saveProf();render()">Save Profile</button>';
+  } else if(ctab==="bio"){
+    h+=fa("Bio Text (blank line = new paragraph)","bio")+fi("Player Photo URL","photoUrl","https://i.imgur.com/... or any image URL");
+    h+='<p style="font-family:\'Barlow\',sans-serif;font-size:.75rem;color:#555;margin-bottom:1rem;line-height:1.6">Tip: Upload photo to <a href="https://imgur.com/upload" target="_blank" style="color:var(--p)">imgur.com</a> and paste the direct image link above.</p>';
+    h+='<button class="abtn" onclick="saveProf();render()">Save Bio</button>';
+  } else if(ctab==="seasons_wr"){
+    h+='<p class="ab-d">Add WR season stats. Each row = one season.</p><div class="arow-group"><div class="a2">'+fi("Season (e.g. 2024 Junior)","_wr_yr","2024 Junior")+fi("Team","_wr_team","William S. Hart HS")+'</div><div class="a3">'+fi("GP","_wr_gp","10")+fi("REC","_wr_rec","42")+fi("YDS","_wr_yds","610")+'</div><div class="a3">'+fi("AVG","_wr_avg","14.5")+fi("TD","_wr_td","7")+fi("LONG","_wr_lng","65")+'</div><button class="a-add-row" onclick="addWRSeason()">+ Add WR Season</button></div>';
+    if(wr_seasons.length){h+='<label class="al" style="margin-bottom:.75rem">Current WR Seasons</label>'+wr_seasons.map(function(s){return '<div class="acl"><div><div class="aclt">'+esc(s.yr||"")+'</div><div class="acld">'+esc(s.rec||0)+' REC &bull; '+esc(s.yds||0)+' YDS &bull; '+esc(s.td||0)+' TD</div></div><button class="aclx" onclick="delWRSeason(\''+s.id+'\');setTimeout(rTab,400)">Delete</button></div>';}).join("");}
+  } else if(ctab==="seasons_fs"){
+    h+='<p class="ab-d">Add FS/DB season stats. Each row = one season.</p><div class="arow-group"><div class="a2">'+fi("Season (e.g. 2024 Junior)","_fs_yr","2024 Junior")+fi("Team","_fs_team","William S. Hart HS")+'</div><div class="a3">'+fi("GP","_fs_gp","10")+fi("SOLO Tackles","_fs_solo","28")+fi("AST Tackles","_fs_ast","14")+'</div><div class="a3">'+fi("INT","_fs_int","3")+fi("PBU","_fs_pbu","7")+fi("FF","_fs_ff","1")+'</div><button class="a-add-row" onclick="addFSSeason()">+ Add FS Season</button></div>';
+    if(fs_seasons.length){h+='<label class="al" style="margin-bottom:.75rem">Current FS Seasons</label>'+fs_seasons.map(function(s){return '<div class="acl"><div><div class="aclt">'+esc(s.yr||"")+'</div><div class="acld">'+((parseInt(s.solo)||0)+(parseInt(s.ast)||0))+' TKL &bull; '+esc(s.int_n||0)+' INT &bull; '+esc(s.pbu||0)+' PBU</div></div><button class="aclx" onclick="delFSSeason(\''+s.id+'\');setTimeout(rTab,400)">Delete</button></div>';}).join("");}
+  } else if(ctab==="awards"){
+    h+='<p class="ab-d">Add awards, all-conference, all-state, camp honors, etc.</p><div class="arow-group">'+fi("Award Name","_awd_name","All-League First Team")+fi("Year","_awd_yr","2024")+fi("Description (optional)","_awd_desc","Santa Clarita Valley Athletic Association")+fi("Icon (emoji)","_awd_icon","🏆")+'<button class="a-add-row" onclick="addAward()">+ Add Award</button></div>';
+    if(awards.length){h+='<label class="al" style="margin-bottom:.75rem">Current Awards</label>'+awards.map(function(a){return '<div class="acl"><div><div class="aclt">'+(a.icon||"🏆")+' '+esc(a.name||"")+'</div><div class="acld">'+esc(a.yr||"")+(a.desc?" &bull; "+esc(a.desc):"")+'</div></div><button class="aclx" onclick="delAward(\''+a.id+'\');setTimeout(rTab,400)">Delete</button></div>';}).join("");}
+  } else if(ctab==="colleges"){
+    h+='<p class="ab-d">Track school interest, contacts, and offers.</p><div class="arow-group">'+fi("School Name","_col_name","UCLA")+fi("Conference / Division","_col_conf","Pac-12 / FBS")+'<div><label class="al">Status</label><select class="ai" id="col-status-sel"><option value="interest">Interest</option><option value="contacted">Contacted</option><option value="offered">Offered</option><option value="committed">Committed</option></select></div><button class="a-add-row" onclick="addCollege()">+ Add School</button></div>';
+    if(colleges.length){var sl2={interest:"Interest",contacted:"Contacted",offered:"Offered",committed:"Committed"};h+='<label class="al" style="margin-bottom:.75rem">Current Schools</label>'+colleges.map(function(c){return '<div class="acl"><div><div class="aclt">'+esc(c.name||"")+'</div><div class="acld">'+esc(c.conf||"")+" &bull; "+(sl2[c.status]||"Interest")+'</div></div><button class="aclx" onclick="delCollege(\''+c.id+'\');setTimeout(rTab,400)">Delete</button></div>';}).join("");}
   } else if(ctab==="strengths"){
     for(var n=1;n<=3;n++) h+='<div class="asep">'+fi("Strength "+n+" Title","s"+n+"t")+fa("Strength "+n+" Description","s"+n+"d")+'</div>';
     h+='<button class="abtn" onclick="saveProf();render()">Save Strengths</button>';
   } else if(ctab==="highlights"){
-    h+='<label class="al">Title</label><input class="ai" id="nct" placeholder="Junior Season Highlights">';
-    h+='<label class="al">YouTube or Hudl Link</label><input class="ai" id="ncu" placeholder="https://www.youtube.com/watch?v=..." onkeydown="if(event.key===\'Enter\')addC()">';
-    h+='<button class="abtn" onclick="addC()" style="margin-bottom:1.5rem;margin-top:0">Add Highlight</button>';
-    if(clips.length){
-      h+='<label class="al" style="margin-bottom:.75rem">Current Highlights</label>';
-      h+=clips.map(function(x){return '<div class="acl"><div><div class="aclt">'+esc(x.title)+'</div><div class="acld">'+esc(x.date)+'</div></div><button class="aclx" onclick="delClip(\''+x.id+'\');setTimeout(rTab,500)">Delete</button></div>'}).join("");
-    }
+    h+='<p class="ab-d">Add YouTube or Hudl links. The first clip becomes the featured highlight.</p><label class="al">Title</label><input class="ai" id="nct" placeholder="Junior Season Highlights 2024"><label class="al">YouTube or Hudl URL</label><input class="ai" id="ncu" placeholder="https://www.youtube.com/watch?v=..." onkeydown="if(event.key===\'Enter\')addC()"><button class="abtn" onclick="addC()" style="margin-bottom:1.5rem">Add Highlight</button>';
+    if(clips.length){h+='<label class="al" style="margin-bottom:.75rem">Current Highlights (first = featured)</label>'+clips.map(function(x){return '<div class="acl"><div><div class="aclt">'+esc(x.title)+'</div><div class="acld">'+esc(x.date)+'</div></div><button class="aclx" onclick="delClip(\''+x.id+'\');setTimeout(rTab,400)">Delete</button></div>';}).join("");}
   }
   c.innerHTML=h;
 }
 
-function addC(){
-  var u=document.getElementById("ncu").value.trim();
-  if(!u)return;
-  var t=document.getElementById("nct").value.trim()||"Highlight #"+(clips.length+1);
-  var c={id:"c"+Date.now(),url:u,title:t,date:new Date().toLocaleDateString()};
-  saveClip(c);
-  document.getElementById("ncu").value="";
-  document.getElementById("nct").value="";
-  setTimeout(rTab,500);
+function v(id){return (gid(id)||{}).value||"";}
+function addC(){var u=v("ncu").trim();if(!u)return;var t=v("nct").trim()||"Highlight #"+(clips.length+1);saveClip({id:"c"+Date.now(),url:u,title:t,date:new Date().toLocaleDateString()});gid("ncu").value="";gid("nct").value="";setTimeout(rTab,400);}
+function addWRSeason(){var yr=D._wr_yr||"",rec=D._wr_rec||"";if(!yr||!rec)return;saveWRSeason({id:"wr"+Date.now(),yr:yr,team:D._wr_team||"",gp:D._wr_gp||"",rec:rec,yds:D._wr_yds||"",avg:D._wr_avg||"",td:D._wr_td||"",lng:D._wr_lng||""});["_wr_yr","_wr_team","_wr_gp","_wr_rec","_wr_yds","_wr_avg","_wr_td","_wr_lng"].forEach(function(k){D[k]="";});setTimeout(rTab,400);}
+function addFSSeason(){var yr=D._fs_yr||"",solo=D._fs_solo||"";if(!yr||!solo)return;saveFSSeason({id:"fs"+Date.now(),yr:yr,team:D._fs_team||"",gp:D._fs_gp||"",solo:solo,ast:D._fs_ast||"",int_n:D._fs_int||"",pbu:D._fs_pbu||"",ff:D._fs_ff||""});["_fs_yr","_fs_team","_fs_gp","_fs_solo","_fs_ast","_fs_int","_fs_pbu","_fs_ff"].forEach(function(k){D[k]="";});setTimeout(rTab,400);}
+function addAward(){var name=D._awd_name||"";if(!name)return;saveAward({id:"a"+Date.now(),name:name,yr:D._awd_yr||"",desc:D._awd_desc||"",icon:D._awd_icon||"🏆"});["_awd_name","_awd_yr","_awd_desc","_awd_icon"].forEach(function(k){D[k]="";});setTimeout(rTab,400);}
+function addCollege(){var name=D._col_name||"";if(!name)return;var sel=gid("col-status-sel"),status=sel?sel.value:"interest";saveCollege({id:"col"+Date.now(),name:name,conf:D._col_conf||"",status:status});D._col_name="";D._col_conf="";setTimeout(rTab,400);}
+
+function toggleMob(){var m=gid("mob"),h=gid("hbg");m.classList.toggle("open");h.classList.toggle("open");document.body.style.overflow=m.classList.contains("open")?"hidden":"";}
+function closeMob(){gid("mob").classList.remove("open");gid("hbg").classList.remove("open");document.body.style.overflow="";}
+window.addEventListener("scroll",function(){gid("nav").classList.toggle("scrolled",window.scrollY>60);});
+
+function initReveal(){
+  var els=document.querySelectorAll(".reveal:not(.visible)");
+  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target);}});},{threshold:0.1,rootMargin:"0px 0px -40px 0px"});
+  els.forEach(function(el){obs.observe(el);});
 }
 
 load();
+initReveal();
 </script>
 </body>
 </html>
