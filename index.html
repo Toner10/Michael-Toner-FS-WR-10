@@ -465,6 +465,24 @@ var auth = false, ctab = "measurables", activeSeasonTab = "wr";
 function esc(s){var d=document.createElement("div");d.textContent=s||"";return d.innerHTML}
 function gid(x){return document.getElementById(x)}
 
+var STORE_KEY = "mtoner_recruit_site_v1";
+function loadLocal(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    var v = JSON.parse(raw);
+    if(v.D) for(var k in v.D) D[k]=v.D[k];
+    if(v.clips) clips=v.clips;
+    if(v.wr_seasons) wr_seasons=v.wr_seasons;
+    if(v.fs_seasons) fs_seasons=v.fs_seasons;
+    if(v.awards) awards=v.awards;
+    if(v.colleges) colleges=v.colleges;
+  }catch(e){}
+}
+function persistLocal(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify({D:D,clips:clips,wr_seasons:wr_seasons,fs_seasons:fs_seasons,awards:awards,colleges:colleges})); }catch(e){}
+}
+
 function load() {
   if (fbOK) {
     db.ref("profile").on("value", function(s){ if(s.val()){var v=s.val();for(var k in v)D[k]=v[k];} render(); });
@@ -474,11 +492,12 @@ function load() {
     db.ref("awards").on("value", function(s){ awards=s.val()?Object.values(s.val()):[];renderAwards(); });
     db.ref("colleges").on("value", function(s){ colleges=s.val()?Object.values(s.val()):[];renderColleges(); });
   } else {
+    loadLocal();
     render(); renderFilm(); renderSeasons(); renderAwards(); renderColleges();
   }
 }
 
-function saveProf(){ if(fbOK)db.ref("profile").set(D).then(flash); else{flash();render();} }
+function saveProf(){ if(fbOK)db.ref("profile").set(D).then(flash); else{persistLocal();flash();render();} }
 function flash(){var e=gid("smsg");e.style.display="inline";setTimeout(function(){e.style.display="none"},2200);}
 
 function render(){
@@ -582,16 +601,16 @@ function renderColleges(){
   initReveal();
 }
 
-function saveClip(c){if(fbOK)db.ref("clips/"+c.id).set(c);else{clips.push(c);renderFilm();}}
-function delClip(id){if(fbOK)db.ref("clips/"+id).remove();else{clips=clips.filter(function(c){return c.id!==id});renderFilm();}}
-function saveWRSeason(s){if(fbOK)db.ref("wr_seasons/"+s.id).set(s);else{wr_seasons.push(s);renderSeasons();}}
-function delWRSeason(id){if(fbOK)db.ref("wr_seasons/"+id).remove();else{wr_seasons=wr_seasons.filter(function(s){return s.id!==id});renderSeasons();}}
-function saveFSSeason(s){if(fbOK)db.ref("fs_seasons/"+s.id).set(s);else{fs_seasons.push(s);renderSeasons();}}
-function delFSSeason(id){if(fbOK)db.ref("fs_seasons/"+id).remove();else{fs_seasons=fs_seasons.filter(function(s){return s.id!==id});renderSeasons();}}
-function saveAward(a){if(fbOK)db.ref("awards/"+a.id).set(a);else{awards.push(a);renderAwards();}}
-function delAward(id){if(fbOK)db.ref("awards/"+id).remove();else{awards=awards.filter(function(a){return a.id!==id});renderAwards();}}
-function saveCollege(c){if(fbOK)db.ref("colleges/"+c.id).set(c);else{colleges.push(c);renderColleges();}}
-function delCollege(id){if(fbOK)db.ref("colleges/"+id).remove();else{colleges=colleges.filter(function(c){return c.id!==id});renderColleges();}}
+function saveClip(c){if(fbOK)db.ref("clips/"+c.id).set(c);else{clips.push(c);persistLocal();renderFilm();}}
+function delClip(id){if(fbOK)db.ref("clips/"+id).remove();else{clips=clips.filter(function(c){return c.id!==id});persistLocal();renderFilm();}}
+function saveWRSeason(s){if(fbOK)db.ref("wr_seasons/"+s.id).set(s);else{wr_seasons.push(s);persistLocal();renderSeasons();}}
+function delWRSeason(id){if(fbOK)db.ref("wr_seasons/"+id).remove();else{wr_seasons=wr_seasons.filter(function(s){return s.id!==id});persistLocal();renderSeasons();}}
+function saveFSSeason(s){if(fbOK)db.ref("fs_seasons/"+s.id).set(s);else{fs_seasons.push(s);persistLocal();renderSeasons();}}
+function delFSSeason(id){if(fbOK)db.ref("fs_seasons/"+id).remove();else{fs_seasons=fs_seasons.filter(function(s){return s.id!==id});persistLocal();renderSeasons();}}
+function saveAward(a){if(fbOK)db.ref("awards/"+a.id).set(a);else{awards.push(a);persistLocal();renderAwards();}}
+function delAward(id){if(fbOK)db.ref("awards/"+id).remove();else{awards=awards.filter(function(a){return a.id!==id});persistLocal();renderAwards();}}
+function saveCollege(c){if(fbOK)db.ref("colleges/"+c.id).set(c);else{colleges.push(c);persistLocal();renderColleges();}}
+function delCollege(id){if(fbOK)db.ref("colleges/"+id).remove();else{colleges=colleges.filter(function(c){return c.id!==id});persistLocal();renderColleges();}}
 
 function togAdm(){var p=gid("ap");p.classList.toggle("open");gid("togBtn").innerHTML=p.classList.contains("open")?"Close":"&#9881; Admin";}
 
@@ -610,7 +629,7 @@ function fa(lbl,key){return '<div><label class="al">'+lbl+'</label><textarea cla
 
 function rTab(){
   var c=gid("ac"),h="";
-  if(!fbOK) h+='<div class="nofire"><b>Firebase not connected.</b> Follow the setup instructions in the HTML file. Changes won\'t persist until connected.</div>';
+  if(!fbOK) h+='<div class="nofire"><b>Saving to this browser only.</b> Your edits below apply immediately and will still be here next time you open this page on this device. To make them visible to every visitor, connect the free Firebase database (see setup notes in the HTML file), or tell Claude your changes in chat and ask it to update the live site.</div>';
   if(ctab==="measurables"){
     h+='<div class="a2">'+fi("Height","ht","6\'1\"")+fi("Weight","wt","185 lbs")+'</div><div class="a2">'+fi("40-Yard Dash","forty","4.52")+fi("Vertical Jump","vert","34\"")+'</div><div class="a2">'+fi("Shuttle Time","shut","4.15")+fi("Broad Jump","bj","9\'8\"")+'</div><div class="a2">'+fi("Primary Position","posPri","WR")+fi("Secondary Position","posSec","FS")+'</div>'+fi("Positions Display (hero)","positions","Wide Receiver • Free Safety");
     h+='<button class="abtn" onclick="saveProf();render()">Save Measurables</button>';
